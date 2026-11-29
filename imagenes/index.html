@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Museo virtual · Personajes importantes en la historia de Colombia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fffdf7;--fg:#1f1f1c;--mut:#5f5e5a;--y:#FCD116;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#262522;--fg:#f4f1e8;--mut:#b4b2a9}}
+:root[data-theme="dark"]{--bg:#262522;--fg:#f4f1e8;--mut:#b4b2a9}
+html,body{height:100%;margin:0}
+body{position:relative;overflow:hidden;background:#1a1a18;color:var(--fg);font:15px/1.55 Jost,system-ui,sans-serif;touch-action:none}
+canvas{position:absolute;inset:0;display:block;touch-action:none}
+.pnl{position:absolute;background:var(--bg);color:var(--fg);border-radius:12px;padding:10px 16px;border:1px solid rgba(128,128,128,.25);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#top{top:10px;left:10px;width:max-content;max-width:calc(100% - 20px);font-size:13px}
+#tools{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(95%,720px)}
+button{background:var(--y);color:#2c2300;border:none;border-radius:999px;padding:10px 18px;font:500 14px Jost,system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #003893;outline-offset:2px}
+#cap{bottom:64px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));display:none}
+#ficha{top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 28px));display:none;padding:0;overflow:hidden;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+#ficha .bar{display:block;height:6px}
+#ficha .in{padding:18px 22px 20px}
+#ficha .eb{font:600 14px Jost,system-ui,sans-serif}
+#ficha h2{font:700 32px/1.1 "Cormorant Garamond",Georgia,serif;margin:4px 0 2px}
+#ficha .sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+#ficha p{margin:0 0 14px}
+.bx{background:rgba(128,128,128,.1);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+.bx b{display:block;font:700 20px "Cormorant Garamond",Georgia,serif}
+.bx b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px}
+.bx span{color:var(--mut);font-size:14px}
+#start{position:absolute;inset:0;background:rgba(20,20,18,.5);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px}
+#start .pnl{position:relative;max-width:430px;padding:0 0 18px;overflow:hidden}
+#start h1{font:700 36px/1.05 "Cormorant Garamond",Georgia,serif;margin:20px 20px 10px}
+#start p{margin:6px 18px;color:var(--mut)}
+.flag{display:flex;height:10px}.flag i{display:block}
+#jr,#jk{position:absolute;border-radius:50%;display:none;pointer-events:none}
+#jr{width:80px;height:80px;border:2px solid rgba(255,255,255,.6)}
+#jk{width:34px;height:34px;background:rgba(252,209,22,.85)}
+
+/* Fichas curatoriales: marfil, dorado envejecido y tipografía editorial */
+#ficha{width:min(510px,calc(100% - 30px));max-height:88vh;overflow-y:auto;background:#f6f0e5;color:#332a24;border:1px solid #a58a62;border-radius:3px;box-shadow:0 25px 90px rgba(18,11,8,.65),inset 0 0 0 7px #f6f0e5,inset 0 0 0 8px rgba(165,138,98,.35)}
+#ficha .bar{height:2px;background:#a58a62!important;margin:13px 28px 0}
+#ficha .in{padding:24px 34px 30px}
+#ficha .eb{font:700 17px Jost,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8a714d!important}
+#ficha h2{font:700 clamp(39px,7vw,55px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;margin:10px 0 8px;color:#332a24}
+#ficha .sub{font:500 14px Jost,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8b775f;border-bottom:1px solid rgba(155,128,85,.45);padding-bottom:17px;margin-bottom:20px}
+#ficha p{font:400 17px/1.7 Jost,system-ui,sans-serif;color:#4b4139;margin:0 0 20px}
+#ficha .bx{background:#eee5d6;border-left:2px solid #a58a62;border-radius:0;padding:16px 19px;margin:12px 0 24px}
+#ficha .bx b{font:700 26px/1.1 'Cormorant Garamond',Georgia,serif;color:#3d3029;margin-bottom:7px}
+#ficha .bx b:before{display:none}
+#ficha .bx span{color:#695a4a;font:400 16px/1.65 Jost,system-ui,sans-serif}
+#ficha #cl{display:block;margin:18px 0 0 auto;background:transparent;color:#68543b;border:1px solid #a58a62;border-radius:2px;padding:9px 24px;letter-spacing:.13em;text-transform:uppercase;font-size:11px}
+#ficha #cl:hover{background:#eae0ce}
+
+/* Vitrinas de reconocimientos: información contextual al acercarse */
+#premiosAtrio{position:fixed;z-index:9;right:18px;bottom:95px;width:min(355px,calc(100vw - 36px));display:none;background:rgba(37,26,20,.95);color:#f8ecdc;border:1px solid #c9a978;border-radius:8px;box-shadow:0 15px 45px rgba(0,0,0,.45);padding:19px 36px 19px 22px;pointer-events:auto;font:15px/1.55 Jost,system-ui,sans-serif}
+#premiosAtrio .pre{font-size:10px;letter-spacing:.24em;color:#d6b681;text-transform:uppercase}
+#premiosAtrio h3{font:700 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:7px 0 9px;color:#fff3db}
+#premiosAtrio p{margin:0 0 8px}#premiosAtrio .names{color:#f1d9b1;font-weight:600}
+#premiosAtrio small{display:block;color:#cfbcaa;font-size:11px;margin-top:10px}
+@media(max-width:600px){#premiosAtrio{bottom:82px;right:10px;width:min(320px,calc(100vw - 20px));padding:14px 17px}#premiosAtrio h3{font-size:25px}}
+#avisoAla{position:fixed;z-index:8;left:50%;top:85px;transform:translateX(-50%);display:none;pointer-events:auto;width:min(450px,calc(100vw - 34px));padding:17px 22px;background:rgba(42,29,21,.94);border:1px solid #c3a16e;box-shadow:0 12px 35px #0005;color:#f9eddb;text-align:center;border-radius:6px;font:15px/1.5 Jost,system-ui,sans-serif}
+#avisoAla strong{display:block;font:700 31px/1.1 'Cormorant Garamond',Georgia,serif;color:#fff1cf;margin:3px 0 7px}
+#avisoAla small{color:#d9bb8b;text-transform:uppercase;letter-spacing:.15em;font-size:10px}
+@media(max-width:600px){#avisoAla{top:64px;padding:12px 14px}#avisoAla strong{font-size:25px}}
+#avisoAla .closeAviso{position:absolute;right:8px;top:6px;background:transparent;color:#f6dfb8;border:0;font-size:25px;line-height:1;cursor:pointer;padding:2px 8px}
+#avisoAla{padding-right:40px}
+#premiosAtrio .cerrarEmergente,#cap .cerrarEmergente{position:absolute;top:6px;right:8px;background:transparent;border:0;color:inherit;font-size:25px;line-height:1;padding:3px 9px;cursor:pointer;z-index:2}
+#cap{padding-right:42px}
+#ficha #cl{cursor:pointer}
+
+/* Bienvenida al ingresar: superposición cerrable, sin bloquear permanentemente el museo */
+#bienvenidaMuseo{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(19,14,10,.66);padding:18px;box-sizing:border-box;overflow:auto;touch-action:auto}
+#bienvenidaMuseo .bienvenidaCaja{position:relative;box-sizing:border-box;width:min(610px,100%);max-height:calc(100vh - 36px);overflow-y:auto;background:#f7f0e4;color:#33291e;border:2px solid #b9975c;border-radius:12px;box-shadow:0 22px 80px #0009;text-align:center;padding:27px 34px 30px}
+#bienvenidaMuseo .bienvenidaBandera{height:8px;background:linear-gradient(90deg,#fcd116 0 50%,#003893 50% 75%,#ce1126 75%)}
+#bienvenidaMuseo h2{font:700 clamp(34px,6vw,48px)/1.05 'Cormorant Garamond',Georgia,serif;margin:17px 0 12px}
+#bienvenidaMuseo p{font:400 16px/1.65 Jost,system-ui,sans-serif;margin:10px 0}
+#bienvenidaMuseo .bienvenidaCerrar{position:absolute;right:8px;top:10px;background:transparent;color:#503d29;font-size:27px;line-height:1;padding:5px 12px}
+#bienvenidaMuseo .bienvenidaAcciones{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+#bienvenidaMuseo .notaMusica{font-size:12px;color:#77654d;margin-top:12px}
+@media(max-width:480px){#bienvenidaMuseo .bienvenidaCaja{padding:20px 20px 25px}}
+</style></head><body>
+<div id="top" class="pnl">Pasillo central</div>
+<div id="tools"><button id="bs">Sonido: sí</button></div>
+<div id="cap" class="pnl"></div>
+<div id="ficha" class="pnl"></div>
+<div id="premiosAtrio" aria-live="polite"></div>
+<div id="avisoAla" aria-live="polite"></div>
+<div id="bienvenidaAtrio" role="dialog" aria-label="Bienvenida al atrio" style="display:none;position:fixed;z-index:25;inset:0;background:rgba(21,16,12,.48);align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
+ <div style="position:relative;background:#faf5ea;color:#332719;border:2px solid #b79553;border-radius:15px;box-shadow:0 18px 60px #0006;width:min(560px,100%);max-height:82vh;overflow:auto;padding:26px 32px;text-align:center;box-sizing:border-box">
+ <button id="cerrarBienvenidaAtrio" type="button" aria-label="Cerrar bienvenida" style="position:absolute;top:7px;right:10px;background:transparent;color:#543a22;font-size:27px;padding:2px 10px">×</button>
+ <h2 style="font:700 36px/1.1 'Cormorant Garamond',Georgia,serif;margin:8px 0 15px">Descubre nuestras cuatro alas</h2>
+ <p><span style="display:inline-block;width:15px;height:15px;border-radius:3px;background:#003893;border:1px solid #0003;vertical-align:middle;margin-right:6px"></span><strong>Letras · Azul:</strong> escritores, poetas, filósofos y la sala especial de Simón Bolívar y su espada.</p>
+ <p><span style="display:inline-block;width:15px;height:15px;border-radius:3px;background:#FCD116;border:1px solid #0003;vertical-align:middle;margin-right:6px"></span><strong>Arte y arquitectura · Amarillo:</strong> pintura, escultura, arquitectura y memoria histórica.</p>
+ <p><span style="display:inline-block;width:15px;height:15px;border-radius:3px;background:#CE1126;border:1px solid #0003;vertical-align:middle;margin-right:6px"></span><strong>Ciencia y medicina · Rojo:</strong> científicos, descubrimientos e innovaciones colombianas.</p>
+ <p><span style="display:inline-block;width:15px;height:15px;border-radius:3px;background:#FCD116;border:1px solid #0003;vertical-align:middle;margin-right:6px"></span><strong>Música y deporte · Amarillo:</strong> ritmos tradicionales y grandes triunfos deportivos.</p>
+ <p>Sigue los caminos y los marcos de entrada del color correspondiente a cada ala.</p>
+ <p>En el atrio también encontrarás reconocimientos que celebran el talento colombiano.</p>
+ <button id="continuarDesdeAtrio" type="button" style="margin-top:10px">Continuar recorrido</button>
+ </div>
+</div>
+<div id="jr"></div><div id="jk"></div>
+<div id="start"><div class="pnl">
+<div class="flag"><i style="flex:2;background:#FCD116"></i><i style="flex:1;background:#003893"></i><i style="flex:1;background:#CE1126"></i></div>
+<h1>¡Bienvenidos al Museo de Colombia!</h1>
+<p>Te invitamos a recorrer la vida, las ideas y los logros de <strong>19 personajes</strong> que han marcado nuestra historia, el arte, la ciencia, la literatura, la música y el deporte.</p>
+<p>Conoce a quienes han dejado huella en la cultura, el pensamiento, los descubrimientos y los grandes logros de nuestro país.</p>
+<p>Para moverte, utiliza las teclas <strong>W, A, S, D</strong> o toca el piso para caminar. <strong>Arrastra para mirar</strong> a tu alrededor. Puedes silenciar el sonido cuando quieras.</p>
+<p><button id="go" style="margin-top:10px">Entrar al museo</button></p>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+function boot(){
+var $=function(i){return document.getElementById(i)};
+var AL=[['Letras',0x003893,0xdfe8f5],['Arte y arquitectura',0xFCD116,0xf6ecc8],['Ciencia y medicina',0xCE1126,0xf6dcdc],['Música y deporte',0xFCD116,0xf6ecc8]];
+var K={lit:['Obra','Obra cima','Crítica'],art:['Obra','Obra cima','Crítica'],cie:['Aportes','Gran descubrimiento','Crítica'],mus:['Música','Canción o disco insignia','Su mirada'],dep:['Logros','Hazaña cima','Su mirada']};
+var R=[['León de Greiff','Literatura',0,'lit'],['Álvaro Mutis','Literatura',0,'lit'],['Gabriel García Márquez','Literatura',0,'lit'],['Alejandro Obregón','Pintura',1,'art'],['Rogelio Salmona','Arquitectura',1,'art'],['Fernando Botero','Pintura y escultura',1,'art'],['Doris Salcedo','Arte contemporáneo',1,'art'],['Julio Garavito','Astronomía y matemáticas',2,'cie'],['Rodolfo Llinás','Neurociencia',2,'cie'],['Manuel Elkin Patarroyo','Inmunología',2,'cie'],['Ana María Rey','Física',2,'cie'],['Lucho Bermúdez','Música',3,'mus'],['Totó la Momposina','Música',3,'mus'],['Lucho Herrera','Ciclismo',3,'dep'],['Egan Bernal','Ciclismo',3,'dep'],['Nicolás Gómez Dávila','Filosofía y aforismos',0,'lit'],['Salomón Hakim','Medicina y neurocirugía',2,'cie'],['Antonio Cervantes «Pambelé»','Boxeo',3,'dep'],['Simón Bolívar','Independencia y pensamiento político',0,'lit']];
+var P=[],cnt=[0,0,0,0],WG=[{x:-14,z:0,t:Math.PI/2},{x:-12,z:-20,t:0},{x:14,z:0,t:-Math.PI/2},{x:12,z:-20,t:0}];
+function W(w,lx,lz){var g=WG[w],c=Math.cos(g.t),n=Math.sin(g.t);return[g.x+lx*c+lz*n,g.z-lx*n+lz*c]}
+R.forEach(function(r,i){var a=r[2],j=cnt[a]++;P.push({i:i,n:r[0],r:r[1],a:a,k:r[3],c:AL[a][1],o:K[r[3]],s:j%2?1:-1,zr:-9-Math.floor(j/2)*11})});
+P.forEach(function(p){var q=W(p.a,p.s*7,p.zr),g=WG[p.a];p.cx=q[0];p.cz=q[1];p.yaw=Math.atan2(-p.s*Math.cos(g.t),p.s*Math.sin(g.t))});
+function hex(n){return '#'+('000000'+n.toString(16)).slice(-6)}
+function tx(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
+var FF='"Cormorant Garamond",Georgia,serif',FS='Jost,system-ui,sans-serif';
+function lab(t,bg,fg,w,h,fs){return tx(w,h,function(g){g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font='700 '+fs+'px '+FF;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2)})}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function frm(g,w,h,r,col,bar){rr(g,6,6,w-12,h-12,r);g.fillStyle='#fffdf7';g.fill();g.save();g.clip();g.fillStyle=col;g.fillRect(0,0,w,bar);g.restore();rr(g,6,6,w-12,h-12,r);g.strokeStyle='rgba(31,31,28,.18)';g.lineWidth=3;g.stroke();g.fillStyle='#1f1f1c';g.textAlign='center';g.textBaseline='middle'}
+function card(t,col){return tx(768,512,function(g){
+ g.fillStyle='#eee4d4';g.fillRect(0,0,768,512);
+ g.fillStyle='#f8f3e9';g.fillRect(15,15,738,482);
+ g.strokeStyle='#9b8055';g.lineWidth=3;g.strokeRect(20,20,728,472);
+ g.strokeStyle='rgba(155,128,85,.35)';g.lineWidth=1;g.strokeRect(31,31,706,450);
+ g.textAlign='center';g.textBaseline='middle';
+ g.fillStyle='#9b8055';g.font='600 31px '+FS;g.fillText('MUSEO · COLOMBIA',384,103);
+ g.beginPath();g.moveTo(300,138);g.lineTo(468,138);g.strokeStyle='#9b8055';g.lineWidth=2;g.stroke();
+ g.fillStyle='#3a302b';g.font='700 124px '+FF;
+ var words=t.split(' '),lines=[],line='';words.forEach(function(w){var test=line?line+' '+w:w;if(g.measureText(test).width>620&&line){lines.push(line);line=w}else line=test});lines.push(line);
+ lines.forEach(function(l,i){g.fillText(l,384,225+i*95-(lines.length-1)*47,690)});
+ g.fillStyle='#8d7655';g.font='600 31px '+FS;g.fillText('TOCAR PARA DESCUBRIR',384,411);
+ })}
+
+var GALERIA={"Alejandro Obregón":[["imagenes/001.jpg","imagenes/002.jpg"],["imagenes/003.jpg","imagenes/004.jpg","imagenes/005.jpg"],["imagenes/006.jpg","imagenes/007.jpg"]],"Ana María Rey":[["imagenes/008.jpg","imagenes/009.jpg","imagenes/010.jpg"],["imagenes/011.jpg","imagenes/012.jpg","imagenes/013.jpg"],["imagenes/014.jpg","imagenes/015.jpg","imagenes/016.jpg"]],"Doris Salcedo":[["imagenes/017.jpg","imagenes/018.jpg"],["imagenes/019.jpg","imagenes/020.jpg","imagenes/021.jpg"],["imagenes/022.jpg","imagenes/023.jpg","imagenes/024.jpg"]],"Egan Bernal":[["imagenes/025.jpg","imagenes/026.jpg","imagenes/027.jpg"],["imagenes/028.jpg","imagenes/029.jpg","imagenes/030.jpg"],["imagenes/031.jpg","imagenes/032.jpg","imagenes/033.jpg"]],"Fernando Botero":[["imagenes/034.jpg","imagenes/035.jpg","imagenes/036.jpg"],["imagenes/037.jpg","imagenes/038.jpg","imagenes/039.jpg"],["imagenes/040.jpg","imagenes/041.jpg"]],"Gabriel García Márquez":[["imagenes/042.jpg","imagenes/043.jpg","imagenes/044.jpg"],["imagenes/045.jpg","imagenes/046.jpg","imagenes/047.jpg"],["imagenes/048.jpg","imagenes/049.jpg","imagenes/050.jpg"]],"Julio Garavito":[["imagenes/051.jpg","imagenes/052.jpg"],["imagenes/053.jpg","imagenes/054.jpg","imagenes/055.jpg"],["imagenes/056.jpg","imagenes/057.jpg"]],"León de Greiff":[["imagenes/058.jpg","imagenes/059.jpg"],["imagenes/060.jpg","imagenes/061.jpg","imagenes/062.jpg"],["imagenes/063.jpg","imagenes/064.jpg","imagenes/065.jpg"]],"Lucho Bermúdez":[["imagenes/066.jpg","imagenes/067.jpg"],["imagenes/068.jpg","imagenes/069.jpg"],["imagenes/070.jpg","imagenes/071.jpg"]],"Lucho Herrera":[["imagenes/072.jpg","imagenes/073.jpg"],["imagenes/074.jpg","imagenes/075.jpg","imagenes/076.jpg"],["imagenes/077.jpg","imagenes/078.jpg"]],"Manuel Elkin Patarroyo":[["imagenes/079.jpg","imagenes/080.jpg","imagenes/081.jpg"],["imagenes/082.jpg","imagenes/083.jpg","imagenes/084.jpg"],["imagenes/085.jpg","imagenes/086.jpg","imagenes/087.jpg"]],"Nicolás Gómez Dávila":[["imagenes/088.jpg","imagenes/089.jpg"],["imagenes/090.jpg","imagenes/091.jpg","imagenes/092.jpg"],["imagenes/093.jpg","imagenes/094.jpg","imagenes/095.jpg"]],"Rodolfo Llinás":[["imagenes/096.jpg","imagenes/097.jpg","imagenes/098.jpg"],["imagenes/099.jpg","imagenes/100.jpg","imagenes/101.jpg"],["imagenes/102.jpg","imagenes/103.jpg","imagenes/104.jpg"]],"Rogelio Salmona":[["imagenes/105.jpg","imagenes/106.jpg"],["imagenes/107.jpg","imagenes/108.jpg","imagenes/109.jpg"],["imagenes/110.jpg","imagenes/111.jpg","imagenes/112.jpg"]],"Salomón Hakim":[["imagenes/113.jpg","imagenes/114.jpg"],["imagenes/115.jpg","imagenes/116.jpg","imagenes/117.jpg"],["imagenes/118.jpg","imagenes/119.jpg"]],"Totó la Momposina":[["imagenes/120.jpg","imagenes/121.jpg","imagenes/122.jpg"],["imagenes/123.jpg","imagenes/124.jpg","imagenes/125.jpg"],["imagenes/126.jpg","imagenes/127.jpg","imagenes/128.jpg"]],"Álvaro Mutis":[["imagenes/129.jpg","imagenes/130.jpg"],["imagenes/131.jpg","imagenes/132.jpg","imagenes/133.jpg"],["imagenes/134.jpg","imagenes/135.jpg","imagenes/136.jpg"]],"Simón Bolívar":[["imagenes/137.jpg"],["imagenes/138.jpg"],["imagenes/139.jpg","imagenes/140.jpg"]],"Antonio Cervantes «Pambelé»":[["imagenes/141.jpg","imagenes/142.jpg","imagenes/143.jpg"],[],[]]};
+var FUENTES={"Alejandro Obregón": "PERSONAJE: Alejandro Obregón\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: alejandro_obregon_01.jpg\n  Descripción: Retrato fotográfico de Alejandro Obregón por Hernán Díaz, Archivo Biblioteca Luis Ángel Arango (Radio Nacional de Colombia).\n  URL: https://rtvc-assets-radionacional-v2.s3.amazonaws.com/s3fs-public/senalradio/articulo-noticia/galeriaimagen/archivo_fotografico_de_hernan_diaz_biblioteca_luis_angel_arango.jpg\n\n- Archivo: alejandro_obregon_02.jpg\n  Descripción: Retrato fotográfico de archivo del pintor Alejandro Obregón (Biografías y Vidas).\n  URL: https://www.biografiasyvidas.com/biografia/o/fotos/obregon_59.jpg\n## 02_Obra_mas_reconocida\n- Archivo: simbologia_de_barranquilla_mural.jpg\n  Descripción: Mural 'Simbología de Barranquilla' de Alejandro Obregón (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/e/ec/Simbol_Baq.jpg?utm_source=es.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: don_simon_san_pedro_alejandrino.jpg\n  Descripción: Pintura 'Don Simón en San Pedro Alejandrino' de Alejandro Obregón en Santa Marta (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/8/82/Don_Sim%C3%B3n_en_San_Pedro_Alejandrino._Alejandro_Obreg%C3%B3n.Quinta_de_San_Pedro_Alejandrino.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: soltando_la_onda_bogota.jpg\n  Descripción: Mural 'Soltando la Onda' de Alejandro Obregón en el edificio de Telecom, Bogotá (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/1/18/Soltando_la_Onda.JPG?utm_source=es.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: violencia_1962_alejandro_obregon.jpg\n  Descripción: Obra 'Violencia' (1962): óleo emblemático que denuncia la época de La Violencia bipartidista en Colombia a través del cuerpo yaciente de una mujer embarazada fundido con los Andes.\n  URL: https://lanuevabagatela.com/wp-content/uploads/2020/04/Alejandro-Obrego%CC%81n-Violencia-1962-1024x849.jpg\n\n- Archivo: estudiante_muerto_1956_obregon.jpg\n  Descripción: Obra 'Estudiante muerto / El velorio' (1956): pintura de denuncia política sobre la masacre de estudiantes en Bogotá durante la dictadura militar de 1954 (Biografías y Vidas).\n  URL: https://www.biografiasyvidas.com/biografia/o/fotos/obregon_estudiantemuerto_56.jpg", "Ana María Rey": "PERSONAJE: Ana María Rey\nCLASIFICACIÓN: [Científico/Deportista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: ana_maria_rey_01.jpg\n  Descripción: Retrato fotográfico oficial de alta resolución de la física Ana María Rey (MacArthur Foundation).\n  URL: https://www.macfound.org/media/photos/rey_2013_hi-res-download_1_1.jpg\n\n- Archivo: ana_maria_rey_02.jpg\n  Descripción: Retrato fotográfico oficial de Ana María Rey, becaria MacArthur 2013 (MacArthur Foundation).\n  URL: https://www.macfound.org/media/photos/rey_2013_hi-res-download_2_1.jpg\n\n- Archivo: ana_maria_rey_03.jpg\n  Descripción: Retrato fotográfico de Ana María Rey en su entorno académico (MacArthur Foundation).\n  URL: https://www.macfound.org/media/photos/rey_2013_hi-res-download_3_1.jpg\n\n\n## 02_Obra_mas_reconocida\n- Archivo: reloj_atomico_estroncio_jila.jpg\n  Descripción: Reloj atómico óptico de estroncio en JILA/NIST, campo de física cuántica en el que Ana María Rey ha realizado contribuciones teóricas fundamentales (Wikimedia Commons / NIST).\n  URL: https://upload.wikimedia.org/wikipedia/commons/0/0d/Strontium_Atomic_Clock_Demonstrates_Super-Fine_%27Ticks%27_%285941085880%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: tubos_opticos_reloj_atomico_jila.jpg\n  Descripción: Red óptica de átomos ultrafríos en JILA/NIST vinculada a las investigaciones de Ana María Rey (Wikimedia Commons / NIST).\n  URL: https://upload.wikimedia.org/wikipedia/commons/2/29/Atomic_Clock%3B_Optical_Tubes_%285940426959%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: redes_vortices_condensado_jila.jpg\n  Descripción: Investigación en física de átomos ultrafríos y redes ópticas en JILA (Wikimedia Commons / NIST).\n  URL: https://upload.wikimedia.org/wikipedia/commons/0/0e/%27Vortex_Lattices%27_May_Help_Explain_Material_Defects_%285884302909%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: ana_maria_rey_premio_pecase_nist.jpg\n  Descripción: Ana María Rey en ceremonia oficial de galardonados PECASE en NIST, foro donde ha destacado la necesidad de mayor representación de mujeres y científicos latinoamericanos en física teórica (Wikimedia Commons / NIST).\n  URL: https://upload.wikimedia.org/wikipedia/commons/c/c5/Willie_May_with_2014_PECASE_winners.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: ana_maria_rey_foro_cientifico_nist.jpg\n  Descripción: Ana María Rey junto a colegas premiados por NIST; ha abordado en entrevistas y ponencias las brechas de género y financiación en la física cuántica (Wikimedia Commons / NIST).\n  URL: https://upload.wikimedia.org/wikipedia/commons/6/62/Ana_Maria_Rey_among_2014_PECASE_winners.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: ana_maria_rey_entrevista_nist.jpg\n  Descripción: Fotografía de perfil para entrevista institucional de NIST 'Ana Maria Rey's Entrance Into Theoretical Physics', donde reflexiona sobre los desafíos de formarse como mujer científica desde Colombia (NIST).\n  URL: https://www.nist.gov/sites/default/files/styles/social/public/images/pml/div689/ana_maria_rey_2013_macarthur_lr.jpg\n\n", "Doris Salcedo": "PERSONAJE: Doris Salcedo\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: doris_salcedo_01.jpg\n  Descripción: Retrato fotográfico de Doris Salcedo proporcionado por el Museo Guggenheim (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/c/c9/GUGG_Doris_Salcedo.jpg\n\n- Archivo: doris_salcedo_02.jpg\n  Descripción: Retrato oficial de Doris Salcedo como galardonada del Praemium Imperiale 2024 (Japan Art Association / Praemium Imperiale).\n  URL: https://www.praemiumimperiale.org/wp-content/uploads/2024/09/2024_Salcedo-768x512.png\n## 02_Obra_mas_reconocida\n- Archivo: shibboleth_tate_modern_01.jpg\n  Descripción: Instalación 'Shibboleth' (2007) de Doris Salcedo en la Tate Modern de Londres (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/a/a0/Shibboleth_-_Tate_Modern_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: shibboleth_tate_modern_02.jpg\n  Descripción: Vista de la grieta 'Shibboleth' de Doris Salcedo en la Sala de Turbinas de la Tate Modern (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/c/cf/Shibboleth_Tate_Modern.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: sin_titulo_1995_doris_salcedo.jpg\n  Descripción: Obra 'Sin título' (1995) de Doris Salcedo, escultura con mobiliario intervenido (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/b/bd/Doris_Salcedo%2C_Sem_t%C3%ADtulo%2C_1995%2C_la_Caixa%2C_FCG_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: fragmentos_laminas_matriz_2018.jpg\n  Descripción: Obra 'Fragmentos' (2018): contramonumento en Bogotá forjado con 37 toneladas de armas fundidas de las FARC, crítica al conflicto armado y homenaje a las víctimas (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/4/4a/L%C3%A1minas_matriz_de_la_obra_Fragmentos_-_Doris_Salcedo_%282018%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: fragmentos_espacio_contramonumento.jpg\n  Descripción: Obra 'Fragmentos' (Bogotá): piso de láminas metálicas martilladas por mujeres víctimas de violencia sexual en el conflicto colombiano (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/6/6b/Esquina_en_Fragmentos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: fragmentos_baldosa_detalle.jpg\n  Descripción: Detalle de baldosa en 'Fragmentos' (Doris Salcedo): memoria crítica de la violencia política en Colombia (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/7/75/Baldosa_de_Fragmentos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n", "Egan Bernal": "PERSONAJE: Egan Bernal\nCLASIFICACIÓN: [Científico/Deportista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: egan_bernal_01.jpg\n  Descripción: Retrato fotográfico de Egan Bernal con el maillot amarillo tras ganar el Tour de Francia 2019 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/7/70/Egan_Bernal_KOERS_2019_uitsnede.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: egan_bernal_02.jpg\n  Descripción: Retrato de Egan Bernal con el maillot de líder en la París-Niza 2019 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/f/fd/Egan_Bernal%2C_jaune%2C_Paris-Nice_2019.jpg\n\n- Archivo: egan_bernal_03.jpg\n  Descripción: Retrato fotográfico de Egan Bernal durante el Tour de Francia 2018 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/8/82/Egan_Bernal_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n## 02_Obra_mas_reconocida\n- Archivo: egan_bernal_tour_de_france_2019.jpg\n  Descripción: Egan Bernal vistiendo el maillot amarillo en la llegada a París, campeón del Tour de Francia 2019 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/1/17/Egan_Bernal_Arriv%C3%A9e_21e_%C3%A9tape_Tour_France_2019_Paris_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: egan_bernal_giro_italia_2021.jpg\n  Descripción: Egan Bernal con la Maglia Rosa durante el Giro de Italia 2021, donde se coronó campeón (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/9/9d/Egan_Bernal%2C_2021_Giro_d%27Italia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: egan_bernal_podio_tour.jpg\n  Descripción: Egan Bernal en ceremonia de podio en el Tour de Francia (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/9/9c/Egan_Bernal_on_the_podium_at_the_presentation_ceremony_for_Stage_5_of_the_2026_Tour_de_France.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: egan_bernal_entrevista_prensa_01.jpg\n  Descripción: Egan Bernal en declaraciones a medios sobre el presente del ciclismo colombiano y los retos competitivos del WorldTour (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2025/09/10/68c187772df0d.jpeg\n\n- Archivo: egan_bernal_rueda_prensa_seguridad_vial.jpg\n  Descripción: Egan Bernal en pronunciamientos públicos sobre seguridad vial, respeto a los ciclistas en carreteras de Colombia y condiciones de entrenamiento (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2021/09/01/612fcbce7ed6c.jpeg\n\n- Archivo: egan_bernal_recuperacion_critica_vial.jpg\n  Descripción: Egan Bernal tras su grave accidente en carretera en 2022, episodio que impulsó sus críticas y llamados públicos por mayor seguridad vial para los ciclistas colombianos (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2022/02/19/6211653868149.jpeg\n\n", "Fernando Botero": "PERSONAJE: Fernando Botero\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: fernando_botero_01.jpg\n  Descripción: Retrato fotográfico de Fernando Botero en La Haya (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/8/8f/Fernando_Botero.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: fernando_botero_02.jpg\n  Descripción: Retrato de medio cuerpo de Fernando Botero (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/8/8b/Fernando_Botero_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: fernando_botero_03.jpg\n  Descripción: Retrato fotográfico de Fernando Botero en 2018 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/6/6a/Fernando_Botero_%282018%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 02_Obra_mas_reconocida\n- Archivo: plaza_botero_medellin.jpg\n  Descripción: Esculturas monumentales de Fernando Botero en la Plaza Botero de Medellín (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/a/a9/Plaza_Botero_-_Medell%C3%ADn_-_Colombia_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: mujer_reclinada_plaza_botero.jpg\n  Descripción: Escultura 'Mujer Reclinada' de Fernando Botero en la Plaza Botero, Medellín (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/1/19/Mujer_Reclinada_by_Fernando_Botero_-_Plaza_Botero_-_Medell%C3%ADn_-_Colombia_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: acto_de_circo_pintura.jpg\n  Descripción: Pintura 'Acto de circo' de Fernando Botero, exposición 'Botero. 60 años de pintura' (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/d/d6/%22Acto_de_circo%22._Pintura_de_Fernando_Botero_en_la_Exposici%C3%B3n_%22Botero._60_a%C3%B1os_de_pintura%22%2C_en_Madrid%2C_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: la_muerte_de_pablo_escobar_1999.jpg\n  Descripción: Obra 'La muerte de Pablo Escobar' (1999): óleo de Fernando Botero que documenta y denuncia el terror del narcotráfico en Colombia (El Nacional).\n  URL: https://elnacional-uploads.nyc3.digitaloceanspaces.com/wp-content/uploads/2023/09/31120154/6970edf0-53c7-11ee-a00f-33732be696cd.jpg\n\n- Archivo: pablo_escobar_muerto_2006.jpg\n  Descripción: Obra 'Pablo Escobar muerto' (2006): segunda pieza de la serie de Botero sobre la tragedia del narcotráfico en Medellín (Corrillos).\n  URL: https://www.corrillos.com.co/wp-content/uploads/2023/12/Corrillos-Botero-2.jpg", "Gabriel García Márquez": "PERSONAJE: Gabriel García Márquez\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: gabriel_garcia_marquez_01.jpg\n  Descripción: Retrato fotográfico de Gabriel García Márquez (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/5/53/Gabriel_Garc%C3%ADa_M%C3%A1rquez_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: gabriel_garcia_marquez_02.jpg\n  Descripción: Retrato fotográfico de medio cuerpo de Gabriel García Márquez (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/5/5b/Gabriel_Garc%C3%ADa_M%C3%A1rquez_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: gabriel_garcia_marquez_03.jpg\n  Descripción: Retrato de Gabriel García Márquez en evento cultural (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/0/0d/Gabriel_Garc%C3%ADa_M%C3%A1rquez_%28cropped1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 02_Obra_mas_reconocida\n- Archivo: cien_anos_de_soledad_edicion_1970.jpg\n  Descripción: Portada de edición clásica de 1970 de 'Cien años de soledad' (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/c/cf/One_Hundred_Years_of_Solitude_-_Cover%2C_1970.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: cien_anos_de_soledad_edicion_esp.jpg\n  Descripción: Portada de 'Cien años de soledad' en Open Library (Internet Archive).\n  URL: https://covers.openlibrary.org/b/id/12627383-L.jpg\n\n- Archivo: premio_nobel_literatura_1982.jpg\n  Descripción: Medalla y diploma del Premio Nobel de Literatura 1982 en la Biblioteca Nacional de Colombia (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/e/ea/Biblioteca_Nacional_-_Nobel_Prize_for_Literature_-_Gabriel_Garcia_Marquez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: el_otono_del_patriarca.png\n  Descripción: Obra 'El otoño del patriarca' (1975): novela de crítica política al autoritarismo y las dictaduras latinoamericanas (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/a/a8/El_oto%C3%B1o_del_patriarca.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: el_coronel_no_tiene_quien_le_escriba.jpg\n  Descripción: Obra 'El coronel no tiene quien le escriba' (1961): crítica social a la burocracia estatal, el abandono a los veteranos y la censura en Colombia (Open Library).\n  URL: https://covers.openlibrary.org/b/id/10096705-L.jpg\n\n- Archivo: relato_de_un_naufrago.jpg\n  Descripción: Obra 'Relato de un náufrago' (1955/1970): crónica periodística de denuncia sobre el contrabando y la censura durante la dictadura de Rojas Pinilla (Open Library).\n  URL: https://covers.openlibrary.org/b/id/9486827-L.jpg\n\n", "Julio Garavito": "PERSONAJE: Julio Garavito\nCLASIFICACIÓN: [Científico/Deportista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: julio_garavito_01.jpg\n  Descripción: Retrato fotográfico histórico de dominio público de Julio Garavito Armero (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/5/54/Julio_Garavito_Armero.gif\n\n- Archivo: julio_garavito_02.jpg\n  Descripción: Retrato fotográfico de archivo del astrónomo colombiano Julio Garavito Armero (Biografías y Vidas).\n  URL: https://www.biografiasyvidas.com/biografia/g/fotos/garavito.jpg\n## 02_Obra_mas_reconocida\n- Archivo: observatorio_astronomico_nacional_historico.jpg\n  Descripción: Fotografía histórica del Observatorio Astronómico Nacional de Colombia, dirigido por Julio Garavito durante 27 años (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/8/88/Libro_Azul_de_Colombia_-_Observatorio_Astron%C3%B3mico_Nacional.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: observatorio_astronomico_nacional_bogota.jpg\n  Descripción: Edificio del Observatorio Astronómico Nacional en Bogotá, sede de los cálculos astronómicos y geodésicos de Garavito (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/e/ee/Observatorio_Astron%C3%B3mico_Nacional.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: crater_lunar_garavito.jpg\n  Descripción: Cráter lunar Garavito (cara oculta de la Luna), nombrado en 1970 por la Unión Astronómica Internacional en honor a sus aportes a la mecánica celeste (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/0/0e/GaravitoCraterLOC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: observatorio_unal_debate_cientifico.jpg\n  Descripción: Nota histórica: Debido a que Julio Garavito falleció en 1920, no existen registros fotográficos modernos de ruedas de prensa; se documenta la sede del Observatorio Astronómico Nacional (UNAL), desde donde encabezó sus debates científicos sobre mecánica clásica, geometría no euclidiana, teoría de la relatividad y la defensa de la institucionalidad científica en Colombia (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/c/c9/Observatorio_Astron%C3%B3mico_Nacional%2C_UNAL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: escuela_ingenieria_legado_cientifico.jpg\n  Descripción: Nota histórica: Registro institucional vinculado al legado académico de Julio Garavito, quien desde la cátedra y publicaciones de la Sociedad Colombiana de Ingenieros criticó la falta de apoyo estatal a la ciencia y la ingeniería nacional a inicios del siglo XX (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/7/76/Escuela_ing_Julio_Garavito_Bog_nov_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n", "León de Greiff": "PERSONAJE: León de Greiff\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: leon_de_greiff_01.jpg\n  Descripción: Retrato fotográfico clásico de León de Greiff con su pipa y barba características (Biografías y Vidas).\n  URL: https://www.biografiasyvidas.com/biografia/g/fotos/greiff.jpg\n\n- Archivo: leon_de_greiff_02.jpg\n  Descripción: Fotografía histórica de archivo del poeta León de Greiff (Señal Memoria - RTVC).\n  URL: https://s3.amazonaws.com/rtvc-assets-senalmemoria.gov.co/s3fs-public/frontalgreiff.jpg\n## 02_Obra_mas_reconocida\n- Archivo: obra_poetica_leon_de_greiff.jpg\n  Descripción: Portada de 'Obra poética' de León de Greiff (Open Library).\n  URL: https://covers.openlibrary.org/b/id/3898977-L.jpg\n\n- Archivo: obra_completa_leon_de_greiff.jpg\n  Descripción: Portada de 'Obra completa' de León de Greiff (Open Library).\n  URL: https://covers.openlibrary.org/b/id/9475127-L.jpg\n\n- Archivo: balada_del_tiempo_perdido_homenaje.jpg\n  Descripción: Instalación/placa conmemorativa de 'Balada del tiempo perdido' de León de Greiff (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/d/d3/Balada_del_tiempo_perdido_%28Le%C3%B3n_de_Greiff%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: obra_dispersa_prosa_poesia_1914_1971.jpg\n  Descripción: Obra 'Obra dispersa, Prosa y Poesía (1914-1971)': recopila textos vanguardistas desde la época de la revista Panida con sátira e ironía contra el provincianismo y la sociedad burguesa colombiana (Open Library).\n  URL: https://covers.openlibrary.org/b/id/4916906-L.jpg\n\n- Archivo: antologia_poetica_critica_ironica.jpg\n  Descripción: Obra 'Antología poética': incluye poemas de 'Tergiversaciones' y 'Libro de signos', donde el autor emplea el humor cáustico y heterónimos para criticar las convenciones sociales y literarias (Open Library).\n  URL: https://covers.openlibrary.org/b/id/14308400-L.jpg\n\n- Archivo: escritos_sobre_musica_critica_cultural.jpg\n  Descripción: Obra 'Escritos sobre música': crítica cultural y estética de León de Greiff frente al panorama artístico y musical de Colombia en el siglo XX (Open Library).\n  URL: https://covers.openlibrary.org/b/id/12071616-L.jpg\n\n", "Lucho Bermúdez": "PERSONAJE: Lucho Bermúdez\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: lucho_bermudez_01.jpg\n  Descripción: Retrato fotográfico de archivo de Lucho Bermúdez tocando el clarinete (Radio Nacional de Colombia).\n  URL: https://radionacional-v3.s3.amazonaws.com/s3fs-public/node/article/field_image/portada_21.jpg\n\n- Archivo: lucho_bermudez_02.jpg\n  Descripción: Retrato fotográfico de archivo de Lucho Bermúdez en Buenos Aires, 1962 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/e/e1/Lucho_Berm%C3%BAdez_en_Buenos_Aires.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n## 02_Obra_mas_reconocida\n- Archivo: lucho_bermudez_buenos_aires_1962.jpg\n  Descripción: Lucho Bermúdez en Buenos Aires (1962), etapa de internacionalización de su orquesta y repertorio emblemático como 'Colombia Tierra Querida' (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/e/e1/Lucho_Berm%C3%BAdez_en_Buenos_Aires.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: disco_vinilo_rca_lucho_bermudez.jpg\n  Descripción: Edición discográfica en vinilo (RCA Records) de la Orquesta de Lucho Bermúdez (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/7737/17171841729_914e3a2aeb.jpg\n\n\n## 03_Critica\n- Archivo: lucho_bermudez_salsipuedes_vinilo.jpg\n  Descripción: Obra 'Salsipuedes' (edición discográfica): porro emblemático con el que Lucho Bermúdez desafió el elitismo musical andino y reivindicó los ritmos populares afrocaribeños en los salones nacionales (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/65535/50291185598_8b8b383ffe.jpg\n\n- Archivo: lucho_bermudez_orquesta_reivindicacion_caribe.jpg\n  Descripción: Lucho Bermúdez con su clarinete: símbolo de la ruptura cultural que llevó la música popular costeña y afroindígena (porro, cumbia, gaita) al centro de la cultura nacional frente a los prejuicios clasistas de mediados del siglo XX (Radio Nacional de Colombia).\n  URL: https://radionacional-v3.s3.amazonaws.com/s3fs-public/node/article/field_image/portada_21.jpg", "Lucho Herrera": "PERSONAJE: Lucho Herrera\nCLASIFICACIÓN: [Científico/Deportista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: lucho_herrera_01.jpg\n  Descripción: Retrato fotográfico de archivo del ciclista colombiano Lucho Herrera (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2020/04/15/5e974ce0352f4.jpeg\n\n- Archivo: lucho_herrera_03.jpg\n  Descripción: Retrato de Lucho Herrera en Fusagasugá en 2009 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/3/38/Luis_Herrera.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n## 02_Obra_mas_reconocida\n- Archivo: lucho_herrera_tour_de_france_1985.jpg\n  Descripción: Icónica victoria de Lucho Herrera en la etapa de Saint-Étienne del Tour de Francia 1985 tras sufrir una caída, símbolo de la épica de los escarabajos colombianos (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2017/02/12/58a0db71a0999.jpeg\n\n- Archivo: lucho_herrera_hazana_ciclismo.jpg\n  Descripción: Fotografía histórica de Lucho Herrera levantando trofeo con el equipo Café de Colombia (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2019/07/30/5d405a7e18851.jpeg\n\n- Archivo: estatua_homenaje_lucho_herrera.jpg\n  Descripción: Estatua en homenaje a Lucho Herrera en Fusagasugá, Cundinamarca, por sus gestas en el Tour de Francia y la Vuelta a España 1987 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/8/84/Estatua_Lucho_Herrera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n## 03_Critica\n- Archivo: lucho_herrera_entrevista_prensa_01.jpg\n  Descripción: Lucho Herrera en cobertura periodística sobre el ciclismo colombiano; en entrevistas ha criticado la falta de apoyo estructural a las bases del ciclismo nacional y las duras condiciones del profesionalismo europeo (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2020/04/15/5e974ce0352f4.jpeg\n\n- Archivo: lucho_herrera_entrevista_60_anos.jpg\n  Descripción: Fotografía de entrevista retrospectiva con Lucho Herrera a sus 60 años sobre la evolución y desafíos del ciclismo profesional en Colombia (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2020/05/04/5eb0a32b9465c.jpeg", "Manuel Elkin Patarroyo": "PERSONAJE: Manuel Elkin Patarroyo\nCLASIFICACIÓN: [Científico/Deportista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: manuel_elkin_patarroyo_01.jpg\n  Descripción: Retrato fotográfico del inmunólogo Manuel Elkin Patarroyo en encuentro oficial (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/1/14/Lehendakaria_Manuel_Patarroyo_zientzialari_kolonbiarrarekin_elkartu_da.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: manuel_elkin_patarroyo_02.jpg\n  Descripción: Retrato fotográfico de Manuel Elkin Patarroyo en archivo de prensa científica (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2025/01/09/67802983cddad.jpeg\n\n- Archivo: manuel_elkin_patarroyo_03.jpg\n  Descripción: Retrato de Manuel Elkin Patarroyo hablando sobre sus investigaciones contra la malaria (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2017/02/11/589f893b69202.jpeg\n\n\n## 02_Obra_mas_reconocida\n- Archivo: patarroyo_laboratorio_vacuna_01.jpg\n  Descripción: Manuel Elkin Patarroyo en el laboratorio de investigación inmunológica sobre la vacuna sintética contra la malaria SPf66 (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2025/01/09/678021a7897f5.jpeg\n\n- Archivo: patarroyo_investigacion_malaria_02.jpg\n  Descripción: Registro fotográfico del trabajo científico de Patarroyo y el Instituto de Inmunología de Colombia (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2025/01/09/678020eba21b0.jpeg\n\n- Archivo: hospital_manuel_elkin_patarroyo.jpg\n  Descripción: Hospital Manuel Elkin Patarroyo en Puerto Inírida, homenaje a su labor en enfermedades tropicales (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/8738/16817511666_e293163ebf_b.jpg\n\n\n## 03_Critica\n- Archivo: patarroyo_entrevista_ciencia_01.jpg\n  Descripción: Entrevista de prensa con Manuel Elkin Patarroyo sobre el estado de la ciencia en Colombia, la financiación estatal y las controversias en torno a la vacuna contra la malaria (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2025/01/09/678021d27f9b7.jpeg\n\n- Archivo: patarroyo_entrevista_debate_02.jpg\n  Descripción: Manuel Elkin Patarroyo en declaraciones a medios sobre los debates éticos, jurídicos y presupuestales de la investigación biomédica en Colombia (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2019/12/04/5de83ad514c4e.jpeg\n\n- Archivo: patarroyo_entrevista_debate_03.jpg\n  Descripción: Aparición pública de Manuel Elkin Patarroyo exponiendo sus críticas al modelo de financiación científica y farmacéutica global (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2019/09/16/5d7fcc4ba091d.jpeg\n\n", "Nicolás Gómez Dávila": "PERSONAJE: Nicolás Gómez Dávila\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: nicolas_gomez_davila_01.jpg\n  Descripción: Retrato fotográfico de archivo de Nicolás Gómez Dávila (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/0/0e/Nicol%C3%A1s_Gom%C3%A9z_D%C3%A1vila_High-Quality_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: nicolas_gomez_davila_02.jpg\n  Descripción: Retrato fotográfico de Nicolás Gómez Dávila en archivo de prensa cultural (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2021/01/23/600cbdf2501fa.jpeg\n\n\n## 02_Obra_mas_reconocida\n- Archivo: escolios_a_un_texto_implicito_ed1.jpg\n  Descripción: Portada de 'Escolios a un texto implícito', obra filosófica y aforística más reconocida de Nicolás Gómez Dávila (Open Library).\n  URL: https://covers.openlibrary.org/b/id/2293144-L.jpg\n\n- Archivo: escolios_a_un_texto_implicito_ed2.jpg\n  Descripción: Edición de 'Escolios a un texto implícito' (Open Library).\n  URL: https://covers.openlibrary.org/b/id/8138276-L.jpg\n\n- Archivo: escolios_a_un_texto_implicito_ed3.jpg\n  Descripción: Edición completa/selección de 'Escolios a un texto implícito' (Open Library).\n  URL: https://covers.openlibrary.org/b/id/2293161-L.jpg\n\n\n## 03_Critica\n- Archivo: critique_du_droit_democratie.jpg\n  Descripción: Obra 'Critique du droit, de la justice et de la démocratie' (selección de escolios): crítica filosófica y política al derecho moderno, la democracia de masas y el progresismo (Open Library).\n  URL: https://covers.openlibrary.org/b/id/10945343-L.jpg\n\n- Archivo: les_horreurs_de_la_democratie.jpg\n  Descripción: Obra 'Les Horreurs de la démocratie': selección de aforismos de crítica política y cultural contra el igualitarismo y la sociedad moderna (Open Library).\n  URL: https://covers.openlibrary.org/b/id/3109373-L.jpg\n\n- Archivo: textos_i_villegas.jpg\n  Descripción: Obra 'Textos I' (Villegas Editores): ensayos filosóficos de crítica al racionalismo moderno, la tecnocracia y la cultura de masas (Open Library).\n  URL: https://covers.openlibrary.org/b/id/2293176-L.jpg\n\n", "Rodolfo Llinás": "PERSONAJE: Rodolfo Llinás\nCLASIFICACIÓN: [Científico/Deportista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: rodolfo_llinas_01.jpg\n  Descripción: Retrato fotográfico del neurocientífico Rodolfo Llinás en 2010 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/4/48/Rodolfo_Llin%C3%A1s_in_2010.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: rodolfo_llinas_02.jpg\n  Descripción: Retrato oficial del Dr. Rodolfo Llinás (Academia Nacional de Medicina de Colombia).\n  URL: https://cms.anmdecolombia.org.co/wp-content/uploads/2019/04/dr.-Rodolfo-Llin%C3%A1s.jpg\n\n- Archivo: rodolfo_llinas_03.jpg\n  Descripción: Retrato fotográfico de Rodolfo Llinás en especial científico (Semana).\n  URL: https://especiales.semana.com/homenaje-a-las-ideas/media/images/demo/llinas.jpg\n\n\n## 02_Obra_mas_reconocida\n- Archivo: el_cerebro_y_el_mito_del_yo.jpg\n  Descripción: Libro 'El cerebro y el mito del yo' de Rodolfo Llinás, obra divulgativa fundamental sobre neurociencia y conciencia (Open Library).\n  URL: https://covers.openlibrary.org/b/id/5240227-L.jpg\n\n- Archivo: i_of_the_vortex_mit_press.jpg\n  Descripción: Edición original 'I of the Vortex: From Neurons to Self' (MIT Press), síntesis de sus aportes a la neurofisiología (Open Library).\n  URL: https://covers.openlibrary.org/b/id/152015-L.jpg\n\n- Archivo: distincion_academica_unal.jpg\n  Descripción: Reconocimiento académico al legado científico de Rodolfo Llinás en la Universidad Nacional de Colombia (Agencia de Noticias UNAL).\n  URL: https://agenciadenoticias.unal.edu.co/fileadmin/_processed_/a/6/csm_AgenciaUNAL-090925_01_3e63f83272.jpg\n\n\n## 03_Critica\n- Archivo: llinas_conferencia_honoris_causa_01.jpg\n  Descripción: Rodolfo Llinás durante ceremonia y ponencia académica (Laurea Honoris Causa, 2006), espacio en el que ha expuesto sus posturas sobre investigación científica y educación (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/7688/17164487392_968942f3b2_b.jpg\n\n- Archivo: llinas_conferencia_honoris_causa_02.jpg\n  Descripción: Intervención académica de Rodolfo Llinás en conferencia universitaria; reconocido crítico del modelo educativo memorístico y la falta de inversión en ciencia en Colombia (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/8700/17165505011_7efbcef742_b.jpg\n\n- Archivo: llinas_conferencia_honoris_causa_03.jpg\n  Descripción: Rodolfo Llinás en diálogo académico durante acto de Laurea Honoris Causa (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/7601/16978572310_709e91ce21_b.jpg\n\n", "Rogelio Salmona": "PERSONAJE: Rogelio Salmona\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: rogelio_salmona_01.jpg\n  Descripción: Retrato fotográfico del arquitecto colombiano Rogelio Salmona (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2024/04/18/66219c4545046.jpeg\n\n- Archivo: rogelio_salmona_02.jpg\n  Descripción: Retrato fotográfico de archivo de Rogelio Salmona (Biografías y Vidas).\n  URL: https://www.biografiasyvidas.com/biografia/s/fotos/salmona.jpg\n## 02_Obra_mas_reconocida\n- Archivo: torres_del_parque_bogota.jpg\n  Descripción: Conjunto Residencial Torres del Parque en Bogotá, obra maestra de Rogelio Salmona (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/c/ca/Torres_del_Parque_Bogot%C3%A1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: biblioteca_virgilio_barco.jpg\n  Descripción: Biblioteca Pública Virgilio Barco en Bogotá, diseñada por Rogelio Salmona (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/f/fc/Biblioteca_P%C3%BAblica_Virgilio_Barco_sep2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: centro_cultural_universitario_salmona.jpg\n  Descripción: Centro Cultural Universitario Rogelio Salmona en Manizales (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/b/bf/Exterior_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: edificio_posgrados_ciencias_humanas_unal.jpg\n  Descripción: Obra 'Edificio de Posgrados de Ciencias Humanas (UNAL)': crítica arquitectónica a la privatización urbana mediante patios abiertos, agua y espacio público democrático (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/8/8f/Rogelio_Salmona-Postgrados_Ciencias_Humanas.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: posgrados_unal_espacio_publico.jpg\n  Descripción: Obra 'Edificio de Posgrados de Ciencias Humanas (UNAL)': arquitectura de ladrillo y recorridos colectivos como crítica al urbanismo excluyente (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/6159/6171041174_dc697eabb5_b.jpg\n\n- Archivo: centro_cultural_gabriel_garcia_marquez.jpg\n  Descripción: Obra 'Centro Cultural Gabriel García Márquez' (Bogotá): intervención urbana en el centro histórico que reivindica el acceso público, cultural y ciudadano frente a la especulación inmobiliaria (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/2923/13851575855_b2e31153e1_b.jpg\n\n", "Salomón Hakim": "PERSONAJE: Salomón Hakim\nCLASIFICACIÓN: [Científico/Deportista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: salomon_hakim_01.jpg\n  Descripción: Retrato fotográfico histórico del neurocirujano Salomón Hakim (International Hydrocephalus Society / archivo médico).\n  URL: https://ishcsf.com/wp-content/uploads/2021/10/Salomon-Hakim_Photo-1.jpg\n\n- Archivo: salomon_hakim_02.jpg\n  Descripción: Retrato fotográfico de archivo del Dr. Salomón Hakim (Señal Memoria - RTVC).\n  URL: https://s3.amazonaws.com/rtvc-assets-senalmemoria.gov.co/s3fs-public/WEB-La-hidrocefalia-y-su-tratamiento-en-Colombia.jpg\n## 02_Obra_mas_reconocida\n- Archivo: estampilla_sindrome_y_valvula_hakim.jpg\n  Descripción: Estampilla conmemorativa colombiana del descubrimiento del Síndrome de Hakim y la válvula de derivación (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/7/77/S%C3%ADndrome_y_V%C3%A1lvula_-_Salom%C3%B3n_Hakim_-_Estampilla_conmemorativa_Colombia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: hidrocefalia_presion_normal_imagen_medica.jpg\n  Descripción: Imagen médica de hidrocefalia con presión normal (Síndrome de Hakim), patología descrita por el neurocirujano colombiano (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/1/1a/Normal_pressure_hydrocephalus_versus_atrophy%2C_NPH.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original\n\n- Archivo: valvula_derivacion_hidrocefalia_esquema.png\n  Descripción: Ilustración médica del sistema de derivación ventrículo-peritoneal basado en la válvula para hidrocefalia (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/a/a8/Hydrocephalus_Shunt_Adult.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original\n\n\n## 03_Critica\n- Archivo: hakim_entrevista_especial_cientifico.jpg\n  Descripción: Fotografía documental del especial 'Salomón Hakim: el relojero del cerebro', donde se recogen sus cuestionamientos a los diagnósticos erróneos de demencia frente a la hidrocefalia normotensiva y su defensa de la investigación médica independiente (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/files/og_thumbnail/uploads/2026/03/05/69a96aa9705c0.webp\n\n- Archivo: hakim_entrevista_archivo_rtvc.jpg\n  Descripción: Registro fotográfico de entrevista de archivo con Salomón Hakim sobre el tratamiento de la hidrocefalia en Colombia y los retos de la investigación científica nacional (Señal Memoria - RTVC).\n  URL: https://s3.amazonaws.com/rtvc-assets-senalmemoria.gov.co/s3fs-public/WEB-La-hidrocefalia-y-su-tratamiento-en-Colombia.jpg", "Totó la Momposina": "PERSONAJE: Totó la Momposina\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: toto_la_momposina_01.jpg\n  Descripción: Retrato fotográfico de Totó la Momposina en Bogotá, 2010 (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/a/af/Toto-la-Momposina-by-Francois-Viguie-Hasselblad.jpg\n\n- Archivo: toto_la_momposina_02.jpg\n  Descripción: Retrato fotográfico de la cantadora Totó la Momposina en presentación cultural (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/7915/45592614475_64a45e249e_b.jpg\n\n- Archivo: toto_la_momposina_03.jpg\n  Descripción: Retrato de Totó la Momposina con atuendo tradicional del Caribe colombiano (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/1/18/Toto_la_Momposina.jpg\n## 02_Obra_mas_reconocida\n- Archivo: toto_concierto_teatro_mayor.jpg\n  Descripción: Presentación en vivo de Totó la Momposina interpretando su repertorio clásico ('La Candela Viva', 'El Pescador') en el Teatro Mayor Julio Mario Santo Domingo.\n  URL: https://www.teatromayor.org/sites/default/files/20200324/toto.jpg\n\n- Archivo: toto_en_vivo_gaitas_tambores.jpg\n  Descripción: Totó la Momposina en concierto en vivo con su conjunto de música tradicional del Caribe colombiano (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/1933/30844825837_dee4fff284_b.jpg\n\n- Archivo: toto_en_vivo_tambores.jpg\n  Descripción: Totó la Momposina en presentación internacional de música de raíz afrocolombiana (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/8125/8656371414_9f2e175d1e_b.jpg\n## 03_Critica\n- Archivo: toto_memoria_afroindigena_vivo_01.jpg\n  Descripción: Interpretación en vivo de repertorio de resistencia cultural y memoria afroindígena ('La Candela Viva', 'Curura', 'Adiós Fulana'), crítica a la invisibilización histórica de los pueblos del Caribe y el río Magdalena (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/1959/30844826337_c85a72bd10_b.jpg\n\n- Archivo: toto_cantos_de_resistencia_02.jpg\n  Descripción: Totó la Momposina y sus tamboreros en escena: reivindicación política y cultural de los cantos de trabajo, el bullerengue y la herencia cimarrona en Colombia (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/1938/30844827267_d062d4a4d4_b.jpg\n\n- Archivo: toto_festival_despedida_critica_cultural.jpg\n  Descripción: Presentación de Totó la Momposina defendiendo la tradición oral y los derechos culturales de las comunidades ribereñas (Flickr CC / Openverse).\n  URL: https://live.staticflickr.com/3802/10324853493_c4c3e03712_b.jpg\n\n", "Álvaro Mutis": "PERSONAJE: Álvaro Mutis\nCLASIFICACIÓN: [Autor/Artista]\n========================================================================\n\n## 01_Fotos_del_autor\n- Archivo: alvaro_mutis_01.jpg\n  Descripción: Retrato fotográfico de Álvaro Mutis en A Pobra do Caramiñal (Wikimedia Commons).\n  URL: https://upload.wikimedia.org/wikipedia/commons/3/3c/%C3%81lvaro_Mutis_-_A_Pobra_do_Carami%C3%B1al.jpg\n\n- Archivo: alvaro_mutis_02.jpg\n  Descripción: Retrato fotográfico de Álvaro Mutis en archivo de prensa cultural (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2023/08/21/64e38d811f127.jpeg\n## 02_Obra_mas_reconocida\n- Archivo: empresas_y_tribulaciones_maqroll_edicion_conmemorativa.jpg\n  Descripción: Portada conmemorativa de 'Empresas y tribulaciones de Maqroll el Gaviero', obra cumbre de Álvaro Mutis (El Tiempo).\n  URL: https://imagenes2.eltiempo.com/uploads/2023/08/21/64e3c0d046505.jpeg\n\n- Archivo: la_nieve_del_almirante.jpg\n  Descripción: Portada de 'La nieve del almirante' (1986), primera novela de la saga de Maqroll el Gaviero (Open Library).\n  URL: https://covers.openlibrary.org/b/id/8063655-L.jpg\n\n- Archivo: summa_de_maqroll_el_gaviero.jpg\n  Descripción: Portada de 'Summa de Maqroll el Gaviero', obra poética reunida de Álvaro Mutis (Open Library).\n  URL: https://covers.openlibrary.org/b/id/13555321-L.jpg\n## 03_Critica\n- Archivo: diario_de_lecumberri_ed1.jpg\n  Descripción: Obra 'Diario de Lecumberri' (1960): testimonio y crítica profunda al sistema penitenciario, el encierro y la injusticia tras su reclusión en México (Open Library).\n  URL: https://covers.openlibrary.org/b/id/5418458-L.jpg\n\n- Archivo: diario_de_lecumberri_ed2.jpg\n  Descripción: Edición de 'Diario de Lecumberri': denuncia literaria de la deshumanización carcelaria y el abuso de poder (Open Library).\n  URL: https://covers.openlibrary.org/b/id/8081319-L.jpg\n\n- Archivo: la_muerte_del_estratega.jpg\n  Descripción: Obra 'La muerte del estratega': reflexión crítica sobre la decadencia de los imperios, el poder y el deterioro moral de la modernidad (Open Library).\n  URL: https://covers.openlibrary.org/b/id/5245961-L.jpg\n\n"};
+var CUADROS=[];
+function exhibitImage(p,k){
+ var a=GALERIA[p.n]; if(p.n==='Antonio Cervantes «Pambelé»'&&a&&k>0)a=[a[0],a[0].slice(1,2),a[0].slice(2,3)]; if(a&&a[k].length){var t=tx(570,720,function(g){g.fillStyle="#f5efe2";g.fillRect(0,0,570,720)});var im=new Image();im.onload=function(){var g=t.image.getContext("2d"),q=Math.min(570/im.width,720/im.height);g.drawImage(im,(570-im.width*q)/2,(720-im.height*q)/2,im.width*q,im.height*q);t.needsUpdate=true};im.onerror=function(){var g=t.image.getContext("2d");g.fillStyle="#46382b";g.font="24px sans-serif";g.fillText("Imagen no disponible",30,360);t.needsUpdate=true};im.src=a[k][0];return t;}
+ return colombiaArt((p.i||0)+k);
+}
+function port(p){return tx(256,320,function(g){g.fillStyle='#e9e5d8';g.fillRect(0,0,256,320);g.fillStyle='#b8b3a2';g.beginPath();g.arc(128,120,52,0,7);g.fill();g.beginPath();g.ellipse(128,270,92,80,0,Math.PI,2*Math.PI);g.fill();g.fillStyle=hex(p.c);g.fillRect(0,300,256,20)})}
+function plate(p){return tx(1024,256,function(g){
+ g.fillStyle='#efe4d2';g.fillRect(0,0,1024,256);g.fillStyle='#f8f2e8';g.fillRect(12,12,1000,232);
+ g.strokeStyle='#a38a60';g.lineWidth=4;g.strokeRect(17,17,990,222);
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3d3029';
+ g.font='700 75px '+FF;g.fillText(p.n,512,105,920);
+ g.strokeStyle='#b7a17a';g.lineWidth=2;g.beginPath();g.moveTo(350,159);g.lineTo(674,159);g.stroke();
+ g.fillStyle='#866f52';g.font='italic 500 43px '+FF;g.fillText(p.r,512,203,900);
+ })}
+function personNamePlate(p){return tx(1024,256,function(g){
+ g.fillStyle='#f8f2e8';g.fillRect(0,0,1024,256);
+ g.strokeStyle='#b19a73';g.lineWidth=5;g.strokeRect(12,12,1000,232);
+ g.fillStyle='#8a7350';g.textAlign='center';g.textBaseline='middle';
+ g.font='500 25px '+FF;g.fillText('MUSEO DE COLOMBIA',512,55);
+ g.fillStyle='#352a23';g.font='700 118px '+FF;
+ g.fillText(p.n,512,150,930);
+ g.strokeStyle='#b19a73';g.lineWidth=2;g.beginPath();g.moveTo(330,210);g.lineTo(694,210);g.stroke();
+ })}
+function rep(t,x,y){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(x,y);return t}
+var tOak=tx(256,256,function(g){for(var i=0;i<4;i++){g.fillStyle='hsl(32,'+(40+i*3)+'%,'+(58+i*2)+'%)';g.fillRect(i*64,0,64,256);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(i*64,0,2,256)}for(var j=0;j<40;j++){g.fillStyle='rgba(0,0,0,.05)';g.fillRect(Math.random()*256,Math.random()*256,2,30)}});
+var tCon=tx(256,256,function(g){g.fillStyle='#cdcbc4';g.fillRect(0,0,256,256);for(var j=0;j<700;j++){g.fillStyle='rgba(0,0,0,.05)';g.fillRect(Math.random()*256,Math.random()*256,2,2)}g.fillStyle='rgba(0,0,0,.1)';g.fillRect(0,0,256,1);g.fillRect(0,0,1,256)});
+var tSto=tx(256,256,function(g){g.fillStyle='#ece8df';g.fillRect(0,0,256,256);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,0,256,2);g.fillRect(0,0,2,256);g.fillRect(0,128,256,1);g.fillRect(128,0,1,256)});
+function oakTexture(size){return tx(size,size,function(g){
+ var seed=20261112;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ g.fillStyle='#9e784b';g.fillRect(0,0,size,size);
+ var boards=9,bw=size/boards;
+ for(var i=0;i<boards;i++){
+  var x=i*bw, y=0, shift=(i%3)*size/3;
+  var cuts=[0,shift,size];cuts.sort(function(a,b){return a-b});
+  for(var n=0;n<cuts.length-1;n++){
+   var y0=cuts[n],y1=cuts[n+1],tone=Math.floor(rnd()*25)-12;
+   var r=162+tone,gg=121+tone,bb=78+Math.floor(tone*.8);
+   var grad=g.createLinearGradient(x,0,x+bw,0);
+   grad.addColorStop(0,'rgb('+(r-8)+','+(gg-8)+','+(bb-7)+')');
+   grad.addColorStop(.25,'rgb('+r+','+gg+','+bb+')');
+   grad.addColorStop(.8,'rgb('+(r+7)+','+(gg+6)+','+(bb+5)+')');
+   grad.addColorStop(1,'rgb('+(r-5)+','+(gg-5)+','+(bb-4)+')');
+   g.fillStyle=grad;g.fillRect(x+1,y0+1,bw-2,y1-y0-2);
+   for(var k=0;k<65;k++){
+    var gx=x+3+rnd()*(bw-6),gy=y0+rnd()*(y1-y0),length=25+rnd()*175;
+    g.beginPath();g.moveTo(gx,gy);
+    g.bezierCurveTo(gx+(rnd()-.5)*2,gy+length*.3,gx+(rnd()-.5)*4,gy+length*.7,gx+(rnd()-.5)*3,Math.min(y1-1,gy+length));
+    g.strokeStyle=rnd()>.47?'rgba(95,60,28,.085)':'rgba(255,238,191,.15)';g.lineWidth=.3+rnd()*.9;g.stroke();
+   }
+  }
+  g.fillStyle='rgba(74,49,26,.16)';g.fillRect(x,0,1.4,size);
+  if(shift>0){g.fillStyle='rgba(75,50,29,.14)';g.fillRect(x+1,shift,bw-2,1.4)}
+ }
+})}
+
+var newOak=oakTexture(1024);
+function oakFloor(x,y){var t=newOak.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(x,y);t.anisotropy=8;return new THREE.MeshPhongMaterial({map:t,specular:0x39302a,shininess:26,side:THREE.DoubleSide})}
+function mt(t,x,y){var c=t.clone();c.needsUpdate=true;c.wrapS=c.wrapT=THREE.RepeatWrapping;c.repeat.set(x,y);return new THREE.MeshLambertMaterial({map:c})}
+var WI=new Image(),WQ=[];WI.onload=function(){WQ.forEach(function(t){t.needsUpdate=true})};WI.src="imagenes/144.jpg";
+function wt(x,y){var t=new THREE.Texture(WI);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(x,y);t.anisotropy=8;if(WI.complete&&WI.naturalWidth)t.needsUpdate=true;else WQ.push(t);return t}
+function mf(x,y){return new THREE.MeshPhongMaterial({map:wt(x,y),specular:0x555555,shininess:60})}
+var pool=tx(128,128,function(g){var d=g.createRadialGradient(64,64,0,64,64,64);d.addColorStop(0,'rgba(255,244,214,.6)');d.addColorStop(1,'rgba(255,244,214,0)');g.fillStyle=d;g.fillRect(0,0,128,128)});
+var sc=new THREE.Scene();sc.background=new THREE.Color(0xcfe3f2);sc.fog=new THREE.Fog(0xf3f1ec,22,135);
+sc.add(new THREE.AmbientLight(0xfff1de,.8));var dl=new THREE.DirectionalLight(0xffe6c4,.6);dl.position.set(2,6,3);sc.add(dl);
+var D2=THREE.DoubleSide,G=sc,PL=[],DOORS=[];
+// Fotografía externa opcional: se carga directamente en el lienzo del cuadro.
+// Si el proveedor bloquea el archivo, permanece una ilustración de reserva.
+var gaboPhotoURL='imagenes/145.png';
+var gaboPhotoMaterial=null;
+function loadGaboPhoto(){
+ // El archivo de imagen está embebido en el HTML y se aplica al cuadro principal.
+ var img=new Image();
+ img.onload=function(){
+  var c=document.createElement('canvas');c.width=720;c.height=900;
+  var g=c.getContext('2d');g.fillStyle='#211f1e';g.fillRect(0,0,720,900);
+  // Ajuste tipo 'cover': ocupa todo el lienzo sin franjas ni estiramientos.
+  var scale=Math.max(720/img.width,900/img.height);
+  g.drawImage(img,(720-img.width*scale)/2,(900-img.height*scale)/2,img.width*scale,img.height*scale);
+  var texture=new THREE.CanvasTexture(c);texture.anisotropy=8;
+  texture.needsUpdate=true;
+  if(gaboPhotoMaterial){
+   gaboPhotoMaterial.map=texture;
+   gaboPhotoMaterial.color.setHex(0xffffff);
+   gaboPhotoMaterial.needsUpdate=true;
+  }
+ };
+ img.onerror=function(){console.error('No se pudo leer la foto incrustada de Gabriel García Márquez');};
+ img.src=gaboPhotoURL;
+}
+
+function lm(c){return new THREE.MeshLambertMaterial({color:c,side:D2})}
+function bm(t){return new THREE.MeshBasicMaterial({map:t,side:D2})}
+function tm(t){return new THREE.MeshBasicMaterial({map:t,transparent:true,side:D2})}
+function cm(c){return new THREE.MeshBasicMaterial({color:c,side:D2})}
+function pl(w,h,m,x,y,z,ry){var o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.y=ry||0;G.add(o);return o}
+function box(w,h,d,c,x,y,z){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),lm(c));o.position.set(x,y,z);G.add(o);return o}
+function flr(w,d,m,x,y,z,up){var o=pl(w,d,m,x,y,z);o.rotation.x=up?-Math.PI/2:Math.PI/2;return o}
+function wx(z,a,b,y0,y1,m){if(y0===0)[-.012,.012].forEach(function(d){pl(b-a,.14,SK,(a+b)/2,.07,z+d)});return pl(b-a,y1-y0,m,(a+b)/2,(y0+y1)/2,z)}
+function wz(x,a,b,y0,y1,m){if(y0===0)[-.012,.012].forEach(function(d){pl(b-a,.14,SK,x+d,.07,(a+b)/2,Math.PI/2)});return pl(b-a,y1-y0,m,x,(y0+y1)/2,(a+b)/2,Math.PI/2)}
+function plasterTexture(){
+ return tx(512,512,function(g){
+  g.fillStyle='#9d7b61';g.fillRect(0,0,512,512);
+  var seed=43197;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  for(var i=0;i<27000;i++){
+   var x=rand()*512,y=rand()*512,r=.25+rand()*1.15;
+   g.fillStyle=rand()>.5?'rgba(51,34,25,.09)':'rgba(245,215,185,.10)';
+   g.fillRect(x,y,r,r);
+  }
+  for(var j=0;j<180;j++){
+   var x=rand()*512,y=rand()*512;
+   g.strokeStyle='rgba(67,43,29,.065)';g.lineWidth=.5;
+   g.beginPath();g.moveTo(x,y);g.lineTo(x+rand()*26,y+rand()*5);g.stroke();
+  }
+ });
+}
+var plaster=plasterTexture();
+// Arco de medio punto inspirado en la referencia, solo decorativo: no modifica colisiones.
+function galleryArch(s,z,col){
+ var xx=s*3.025, rad=1.36, spring=1.43, crown=spring+rad;
+ var trim=lm(col),inner=lm(0xece8e1);
+ // Pilastras a ambos lados de la entrada, por fuera del hueco transitable.
+ [-1,1].forEach(function(side){
+   box(.10,2.82,.095,col,xx,1.41,z+side*1.39);
+   box(.16,.12,.20,0xd5cec4,xx,spring,z+side*1.39);
+ });
+ var arcPts=[];
+ for(var j=0;j<=32;j++){
+   var a=Math.PI*j/32;
+   arcPts.push(new THREE.Vector3(xx,spring+rad*Math.sin(a),z+rad*Math.cos(a)));
+ }
+ var arcCurve=new THREE.CatmullRomCurve3(arcPts);
+ var arcMesh=new THREE.Mesh(new THREE.TubeGeometry(arcCurve,48,.055,7,false),trim);
+ G.add(arcMesh);
+ // Relleno superior: transforma el hueco rectangular en una abertura arqueada.
+ // Dos caras planas junto al arco, sin objetos a la altura del paso.
+ [-1,1].forEach(function(side){
+   var verts=[],segments=18;
+   for(var k=0;k<segments;k++){
+     var t0=k/segments,t1=(k+1)/segments;
+     var zz0=rad*t0,zz1=rad*t1;
+     var y0=spring+Math.sqrt(Math.max(0,rad*rad-zz0*zz0));
+     var y1=spring+Math.sqrt(Math.max(0,rad*rad-zz1*zz1));
+     verts.push(xx,z+side*zz0,y0,xx,z+side*zz0,2.81,xx,z+side*zz1,2.81);
+     verts.push(xx,z+side*zz0,y0,xx,z+side*zz1,2.81,xx,z+side*zz1,y1);
+   }
+   var geom=new THREE.BufferGeometry(),v=[];
+   for(var t=0;t<verts.length;t+=3)v.push(verts[t],verts[t+2],verts[t+1]);
+   geom.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+   geom.computeVertexNormals();
+   G.add(new THREE.Mesh(geom,WH));
+ });
+}
+
+var WH=new THREE.MeshLambertMaterial({map:plaster,side:D2}),SK=lm(0xc4b7a2),BM=new THREE.MeshLambertMaterial({map:wt(1,1)});function bx(w,h,d,x,y,z){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),BM);o.position.set(x,y,z);G.add(o)}
+flr(220,220,mt(tCon,50,50),0,-.02,0,1);
+flr(28,28,oakFloor(2.8,2.8),0,0,0,1);flr(28,28,lm(0xffffff),0,9,0,0);flr(9,9,cm(0xf5f1e9),0,8.985,0,0);
+
+[[0xFCD116,0,Math.PI],[0x003893,Math.PI,Math.PI/2],[0xCE1126,1.5*Math.PI,Math.PI/2]].forEach(function(a){var m=new THREE.Mesh(new THREE.RingGeometry(4.6,5.6,64,1,a[1],a[2]),cm(a[0]));m.rotation.x=-Math.PI/2;m.position.y=.02;sc.add(m)});
+function side(ops,fn){var c=-14;ops.forEach(function(o){if(o[0]>c)fn(c,o[0],0);/* El vano se completa con pared continua recortada siguiendo el arco. */c=o[1]});if(c<14)fn(c,14,0)}
+side([[-8.55,-4.45],[4.45,8.55]],function(a,b,y){wx(-14,a,b,y,9,WH)});
+side([[-3,3]],function(a,b,y){wx(14,a,b,y,9,WH)});
+side([[-3,3]],function(a,b,y){wz(-14,a,b,y,9,WH)});
+side([[-3,3]],function(a,b,y){wz(14,a,b,y,9,WH)});
+atriumArch('x',-14,0,AL[0][1]);atriumArch('x',14,0,AL[2][1]);
+// Franja de bandera colombiana en las cuatro paredes interiores del atrio.
+[[0xFCD116,.66,8.15],[0x003893,.33,7.655],[0xCE1126,.33,7.325]].forEach(function(b){
+ var m=lm(b[0]);
+ pl(27.8,b[1],m,0,b[2],-13.96,0);
+ pl(27.8,b[1],m,0,b[2],13.96,Math.PI);
+ pl(27.8,b[1],m,-13.96,b[2],0,Math.PI/2);
+ pl(27.8,b[1],m,13.96,b[2],0,-Math.PI/2);
+});
+// Los dos arcos del fondo son más estrechos para caber en la pared del atrio.
+atriumArchSmall(-14,-6.5,AL[1][1]);atriumArchSmall(-14,6.5,AL[3][1]);
+[[-13.95,0,Math.PI/2],[-6.5,-13.93,0],[13.95,0,-Math.PI/2],[6.5,-13.93,0]].forEach(function(d,a){
+ pl(a===1||a===3?4.6:5.7,1.08,elegantLabel(AL[a][0],'COLECCIÓN '+String(a+1).padStart(2,'0'),1024,200),d[0],5.95,d[1],d[2]);
+});
+// Entrada vista desde el atrio: marco continuo, sin paneles atravesados.
+[-3.35,3.35].forEach(function(x){box(.32,4.2,.40,0xe7dfd1,x,2.1,14.18)});
+box(7.0,.30,.45,0xd4c5ae,0,4.35,14.18);
+// Un solo letrero por ala; se elimina el letrero duplicado del acceso 4.
+pl(7.5,1.2,tm(tx(1536,256,function(g){frm(g,1536,256,28,'#FCD116',0);g.font='700 62px '+FF;g.fillText('Personajes importantes en la historia de Colombia',768,100);g.fillStyle='#5f5e5a';g.font='italic 500 42px '+FF;g.fillText('Museo virtual',768,168);g.fillStyle='#FCD116';g.fillRect(468,204,300,12);g.fillStyle='#003893';g.fillRect(768,204,150,12);g.fillStyle='#CE1126';g.fillRect(918,204,150,12)})),0,6.6,14.06);
+
+
+// Directorio mural, fuera del recorrido y orientado hacia el atrio.
+
+ // Atrio despejado: retirados los bustos blancos y sus pedestales.
+function atriumMuseumDetails(){
+ // Cuadros curatoriales en los paños de pared que no contienen puertas.
+ var displays=[[-13.88,-9,Math.PI/2],[13.88,-11,-Math.PI/2]];
+ displays.forEach(function(d,i){
+  var q=i===0?1:-1;
+  pl(2.0,2.45,cm(0xFCD116),d[0],3.5,d[1],d[2]);
+  pl(1.91,2.36,cm(0x003893),d[0]+q*.01,3.5,d[1],d[2]);
+  pl(1.82,2.27,cm(0xCE1126),d[0]+q*.02,3.5,d[1],d[2]);
+  pl(1.73,2.18,motif(i===0?1:3,0),d[0]+q*.03,3.5,d[1],d[2]);
+ });
+}
+atriumMuseumDetails();
+
+// Cuatro esculturas conmemorativas en el atrio. Son interpretaciones artísticas,
+// no reproducciones oficiales de los trofeos ni emblemas de sus organizadores.
+var ATRIO_PREMIOS=[
+ {x:-9,z:5,t:'Grammy',sub:'Música colombiana de alcance mundial',names:'Shakira · Juanes · Carlos Vives',detail:'Artistas colombianos reconocidos con premios Grammy y/o Latin Grammy. Son ejemplos destacados, no una lista completa de ganadores.',note:'Grammy y Latin Grammy son premios diferentes.'},
+ null,
+ {x:-9,z:-5,t:'Premios Nobel',sub:'Colombia en la historia mundial',names:'Gabriel García Márquez · Juan Manuel Santos',detail:'Gabriel García Márquez recibió el Nobel de Literatura en 1982; Juan Manuel Santos recibió el Nobel de la Paz en 2016.',note:'Dos colombianos galardonados en categorías distintas.'},
+ {x:9,z:-5,t:'Ciclismo colombiano',sub:'Hazañas deportivas',names:'Lucho Herrera · Nairo Quintana · Egan Bernal',detail:'Herrera ganó la Vuelta a España de 1987; Quintana ganó el Giro de Italia de 2014 y la Vuelta a España de 2016; Bernal ganó el Tour de Francia de 2019 y el Giro de Italia de 2021.',note:'Escultura conmemorativa, no un premio oficial.'}
+];
+var awardModels={"0": "modelos3d/grammy.glb", "2": "modelos3d/nobel.glb", "3": "modelos3d/ciclista.glb"};
+function atrioPremiosEsculturas(){
+ var oro=lm(0xc6a15a),metal=lm(0x9d7739),piedra=lm(0x4b3930),luz=lm(0xf1d8a0);
+ var fallback=[]; function mesh(geo,mat,x,y,z){var o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);sc.add(o);fallback.push(o);return o}
+ ATRIO_PREMIOS.forEach(function(p,i){if(!p)return;
+  var x=p.x,z=p.z; fallback=[];
+  box(1.8,.26,1.8,0x40342c,x,.13,z);box(1.62,.8,1.62,0x695346,x,.65,z);
+  box(1.67,.10,1.67,0xc5a471,x,1.1,z);
+  if(i===0){ // Gramófono dorado estilizado
+   mesh(new THREE.CylinderGeometry(.12,.17,.65,20),metal,x,1.48,z);
+   var horn=mesh(new THREE.CylinderGeometry(.57,.10,.55,28,1,true),oro,x+.15,1.92,z);horn.rotation.z=-.32;
+   mesh(new THREE.SphereGeometry(.15,16,12),oro,x,1.33,z);
+  }else if(i===2){ // Medalla laureada, homenaje a los Nobel
+   var med=mesh(new THREE.CylinderGeometry(.51,.51,.11,48),oro,x,1.83,z);med.rotation.x=Math.PI/2;
+   mesh(new THREE.TorusGeometry(.38,.045,10,42),metal,x,1.83,z+.075);
+   mesh(new THREE.SphereGeometry(.17,16,12),luz,x,1.86,z+.085);
+   mesh(new THREE.CylinderGeometry(.07,.09,.55,16),metal,x,1.39,z);
+  }else{ // Rueda ciclista y copa simbólica
+   mesh(new THREE.TorusGeometry(.49,.055,10,40),oro,x,1.82,z);
+   for(var k=0;k<8;k++){var a=k*Math.PI/4,sp=mesh(new THREE.CylinderGeometry(.012,.012,.92,6),luz,x,1.82,z);sp.rotation.z=a;}
+   mesh(new THREE.CylinderGeometry(.06,.08,.42,12),metal,x,1.37,z);
+  }
+  var old=fallback.slice();
+  var glass=new THREE.MeshPhysicalMaterial({color:0xddeeff,transparent:true,opacity:.085,roughness:.12,metalness:0,depthWrite:false,side:THREE.DoubleSide});
+  var cabinet=new THREE.Mesh(new THREE.BoxGeometry(1.56,1.55,1.56),glass);cabinet.position.set(x,1.94,z);sc.add(cabinet);
+  var edge=new THREE.LineSegments(new THREE.EdgesGeometry(cabinet.geometry),new THREE.LineBasicMaterial({color:0xb7a88b,transparent:true,opacity:.42}));edge.position.copy(cabinet.position);sc.add(edge);
+  var lamp=new THREE.SpotLight(0xffe1ae,.65,6,.35,.5,1.5);lamp.position.set(x,4.6,z+.35);lamp.target.position.set(x,1.8,z);sc.add(lamp,lamp.target);
+  if(awardModels[i] && THREE.GLTFLoader){try{new THREE.GLTFLoader().load(awardModels[i],function(gltf){var obj=gltf.scene;obj.updateMatrixWorld(true);var bounds=new THREE.Box3().setFromObject(obj),size=bounds.getSize(new THREE.Vector3());var scale=Math.min(1.32/Math.max(size.x,size.z),1.38/size.y);if(!Number.isFinite(scale)||scale<=0)return;obj.scale.multiplyScalar(scale);obj.updateMatrixWorld(true);bounds.setFromObject(obj);var center=bounds.getCenter(new THREE.Vector3());obj.position.add(new THREE.Vector3(x-center.x,1.16-bounds.min.y,z-center.z));if(i===3)obj.traverse(function(o){if(o.isMesh)o.material=new THREE.MeshStandardMaterial({color:0xb18348,metalness:.65,roughness:.38});});sc.add(obj);old.forEach(function(o){sc.remove(o);});},undefined,function(e){console.warn('Modelo de premio no disponible',e);});}catch(e){console.warn(e);}}
+  pl(1.55,.37,tm(tx(700,170,function(g){g.fillStyle='#f3e7d4';g.fillRect(0,0,700,170);g.strokeStyle='#ad8956';g.lineWidth=9;g.strokeRect(6,6,688,158);g.fillStyle='#392c23';g.textAlign='center';g.textBaseline='middle';g.font='bold 57px Georgia';g.fillText(p.t.toUpperCase(),350,86,650)})),x,1.04,z+.84,0);
+ });
+}
+atrioPremiosEsculturas();
+var awardCredits={"0": "Grammy Award \u2014 JuanG3D", "2": "Low Poly Nobel Prize Medal \u2014 Jimmy Johansson", "3": "Cyclist - 3d printable \u2014 Andy woodhead (malla simplificada y material modificado)"};
+var premioPanel=document.getElementById('premiosAtrio'),premioActual=-1,premioBloqueado=-1;
+function cerrarPremio(){premioBloqueado=premioActual;premioPanel.style.display='none'}
+function actualizarPremioAtrio(x,z){
+ var chosen=-1,dist=3.15;
+ for(var i=0;i<ATRIO_PREMIOS.length;i++){var p=ATRIO_PREMIOS[i];if(!p)continue;var d=Math.hypot(x-p.x,z-p.z);if(d<dist){dist=d;chosen=i}}
+ if(chosen===premioActual)return;
+ premioActual=chosen;
+ if(chosen<0){premioPanel.style.display='none';premioBloqueado=-1;return}
+ if(chosen===premioBloqueado){premioPanel.style.display='none';return}
+ var p=ATRIO_PREMIOS[chosen];
+ premioPanel.innerHTML='<button class="cerrarEmergente" type="button" aria-label="Cerrar reconocimiento" title="Cerrar">×</button><div class="pre">Atrio · Patrimonio y reconocimientos</div><h3>'+p.t+'</h3><p>'+p.sub+'</p><p class="names">'+p.names+'</p><p>'+p.detail+'</p><small>'+p.note+'</small>'+ ('<small>'+awardCredits[chosen]+' · CC BY 4.0</small>');
+ premioPanel.style.display='block';
+ premioPanel.querySelector('button').onclick=cerrarPremio;
+}
+
+// Fachada monumental exterior: cornisas, portico y cubierta que unifican la silueta.
+function museumExterior(){
+ var stone=lm(0xe5dfd3),cornice=lm(0xcfc5b4),roof=lm(0x8d8276);
+ // Cubierta central continua sobre el atrio.
+ box(29,.36,29,0xcfc5b4,0,9.20,0);
+ box(29.8,.18,29.8,0xeee9df,0,9.45,0);
+ // Fachada principal en la zona de entrada, dejando libre el vano x=6..12.
+ // Paños divididos: apertura libre para el ala 4 en x=-6 y para el acceso antiguo en x=9.
+ box(5.0,7.8,.55,0xe5dfd3,-11.25,4.0,14.35);
+ box(7.1,7.8,.55,0xe5dfd3,1.45,4.0,14.35);
+ box(2.2,7.8,.55,0xe5dfd3,13,4.0,14.35);
+ box(28.7,.55,.9,0xd4c8b5,0,8.3,14.5);
+ box(28.7,.2,1.2,0xf3eee6,0,8.68,14.5);
+ [5.75,12.1].forEach(function(x){
+  var shaft=new THREE.Mesh(new THREE.CylinderGeometry(.34,.38,6.9,18),stone);shaft.position.set(x,4.1,15.25);sc.add(shaft);
+  box(.98,.26,.98,0xd1c3ac,x,7.66,15.25);
+  box(.9,.28,.9,0xd1c3ac,x,.55,15.25);
+ });
+ pl(10.4,1.35,elegantLabel('MUSEO DE COLOMBIA','PERSONAJES QUE MARCARON NUESTRA HISTORIA',1024,200),-4,7.15,14.87,0);
+ // Cubierta y fachada continua en cada ala: las salas no sobresalen al exterior.
+}
+// La cubierta del atrio se conserva; se retira la fachada antigua que cruzaba el acceso.
+box(29,.36,29,0xcfc5b4,0,9.20,0);
+box(29.8,.18,29.8,0xeee9df,0,9.45,0);
+
+// Fachada frontal de acceso: pantalla arquitectonica simetrica delante del ala 4.
+// Solo agrega geometria exterior: no altera el atrio, las alas ni las salas.
+function grandFrontFacade(){
+ var c=9,front=43.7,ivory=lm(0xe8ddc9),trim=lm(0xc5ad87),gold=lm(0xa78a57);
+ // Dos paños laterales, vano central libre para llegar al acceso original.
+ box(22,8.1,.55,0xe8ddc9,c-14.5,4.05,front);
+ box(22,8.1,.55,0xe8ddc9,c+14.5,4.05,front);
+ box(7,3.8,.55,0xe8ddc9,c,6.2,front);
+ // Cerramientos laterales largos: el volumen del ala 4 queda detras de una envolvente uniforme.
+ [-30,30].forEach(function(dx){box(.55,8.1,30,0xe8ddc9,c+dx,4.05,28.8)});
+ box(52,.48,1.0,0xcbb79a,c,8.22,front+.2);
+ box(52,.18,1.35,0xf4eadd,c,8.56,front+.2);
+ // Portico con columnas flanqueando el acceso, sin bloquear el hueco de 7 m.
+ [-6.8,-4.6,4.6,6.8].forEach(function(dx){
+  var shaft=new THREE.Mesh(new THREE.CylinderGeometry(.42,.48,6.8,20),ivory);
+  shaft.position.set(c+dx,3.4,front+1.25);sc.add(shaft);
+  box(1.12,.28,1.12,0xc7b393,c+dx,6.94,front+1.25);
+  box(1.12,.32,1.12,0xc7b393,c+dx,.16,front+1.25);
+ });
+ // Arco de medio punto sobre el acceso principal.
+ var pts=[],radius=3.48;
+ for(var j=0;j<=40;j++){var a=Math.PI*j/40;pts.push(new THREE.Vector3(c+radius*Math.cos(a),3.9+radius*Math.sin(a),front+.40))}
+ sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.13,10,false),trim));
+ // Fronton triangular, solo por encima de la cornisa.
+ var shape=new THREE.Shape();shape.moveTo(-12,0);shape.lineTo(12,0);shape.lineTo(0,3.1);shape.closePath();
+ var ped=new THREE.Mesh(new THREE.ShapeGeometry(shape),ivory);ped.position.set(c,8.65,front+.32);sc.add(ped);
+ var ridge=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(c-12,8.68,front+.39),new THREE.Vector3(c,11.78,front+.39),new THREE.Vector3(c+12,8.68,front+.39)]),30,.15,8,false),trim);sc.add(ridge);
+ // Cartel de museo en la parte alta de la fachada.
+ pl(18,1.24,elegantLabel('MUSEO','PERSONAJES ILUSTRES DE COLOMBIA',1024,200),c,7.05,front+.92,0);
+ // Ventanales y pendones a ambos lados, sin sobresalir del plano frontal.
+ [-19,-12,12,19].forEach(function(dx,i){
+  pl(3.0,4.25,tm(tx(300,430,function(g){
+   g.fillStyle='#2d3337';g.fillRect(0,0,300,430);
+   g.strokeStyle='#c8b48e';g.lineWidth=16;g.strokeRect(12,12,276,406);
+   g.strokeStyle='#9c896b';g.lineWidth=8;g.beginPath();g.moveTo(150,15);g.lineTo(150,415);g.moveTo(15,190);g.lineTo(285,190);g.stroke();
+   g.fillStyle='rgba(246,211,137,.22)';g.fillRect(24,24,252,390);
+  })),c+dx,3.85,front+.31,0);
+ });
+ [-9.5,9.5].forEach(function(dx,i){
+  pl(2.15,4.0,tm(tx(340,630,function(g){
+   g.fillStyle='#642c34';g.fillRect(0,0,340,630);
+   g.strokeStyle='#c6a775';g.lineWidth=10;g.strokeRect(18,18,304,594);
+   g.fillStyle='#f1dfb7';g.textAlign='center';g.font='600 39px Georgia';
+   (i?['15 PERSONAJES','HISTORIA DE','COLOMBIA']:['LITERATURA','ARTE','CIENCIA','DEPORTE']).forEach(function(t,j){g.fillText(t,170,220+j*70)});
+  })),c+dx,4.2,front+.33,0);
+ });
+ // Escalones ornamentales a los lados, con paso central plano para conservar el movimiento.
+ [-1,1].forEach(function(side){
+  for(var j=0;j<3;j++)box(9,.16,1.1,0xc9bba4,c+side*9.5,.08+j*.08,front+1.1+j*.9);
+ });
+}
+// Fachada principal frente al atrio, no delante del ala 4.
+function directAtriumFacade(){
+ var z=15.0,stone=0xe8ddc9,trim=0xc5ad87;
+ // Fachada simétrica con vano central real de 6 m.
+ box(15,8.1,.5,stone,-10.5,4.05,z);
+ box(15,8.1,.5,stone,10.5,4.05,z);
+ box(6,4.0,.5,stone,0,6.15,z);
+ box(34,.42,.9,trim,0,8.3,z+.2);
+ box(34,.18,1.1,0xf4eadd,0,8.58,z+.2);
+ [-7.5,-4.1,4.1,7.5].forEach(function(x){
+  var shaft=new THREE.Mesh(new THREE.CylinderGeometry(.42,.46,6.7,20),lm(stone));
+  shaft.position.set(x,3.35,z+1.1);sc.add(shaft);
+  box(1.1,.28,1.1,trim,x,.14,z+1.1);
+  box(1.1,.28,1.1,trim,x,6.85,z+1.1);
+ });
+ var pts=[];for(var i=0;i<=36;i++){var a=Math.PI*i/36;pts.push(new THREE.Vector3(3*Math.cos(a),4+3*Math.sin(a),z+.4))}
+ sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),50,.11,9,false),lm(trim)));
+ var ped=new THREE.Shape();ped.moveTo(-12,0);ped.lineTo(12,0);ped.lineTo(0,2.8);ped.closePath();
+ var mesh=new THREE.Mesh(new THREE.ShapeGeometry(ped),lm(stone));mesh.position.set(0,8.65,z+.3);sc.add(mesh);
+ pl(13,1.15,elegantLabel('MUSEO','PERSONAJES ILUSTRES DE COLOMBIA',1024,200),0,7.45,z+.65,0);
+ [-12,12].forEach(function(x){pl(2.0,3.6,tm(tx(340,630,function(g){g.fillStyle='#642c34';g.fillRect(0,0,340,630);g.strokeStyle='#c6a775';g.lineWidth=12;g.strokeRect(18,18,304,594);g.fillStyle='#f1dfb7';g.font='600 34px Georgia';g.textAlign='center';['COLOMBIA','HISTORIA','Y CULTURA'].forEach(function(t,i){g.fillText(t,170,220+i*72)})})),x,4.1,z+.35,0)});
+ // El ala 4 se conecta desde su arco visible del atrio, sin pasillo ante la fachada.
+}
+directAtriumFacade();
+
+// Umbral visual del ala 4: espacio de transición abierto y libre de paredes frontales.
+// El pasillo real del ala 4 permanece separado para evitar superponer las 15 salas.
+
+// El vano del ala 4 está recortado en la pared real del atrio.
+// Umbral de madera sin paneles verticales ni paredes superpuestas.
+
+// Dos entradas centradas: tramo recto visible desde el atrio.
+// La transición lateral comienza más adentro para conservar intactas las salas.
+// Conectores cerrados por sus costados, con el eje de circulación libre.
+function corridorWall(ax,az,bx,bz){
+ var dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz);
+ if(len<.04)return;
+ var wall=new THREE.Mesh(new THREE.BoxGeometry(.18,4.02,len+.14),WH);
+ wall.position.set((ax+bx)/2,2.01,(az+bz)/2);
+ wall.rotation.y=Math.atan2(dx,dz);
+ sc.add(wall);
+}
+function corridorFloor(ax,az,bx,bz){
+ var dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz),ang=Math.atan2(dx,dz);
+ var floor=new THREE.Mesh(new THREE.PlaneGeometry(4.75,len+.8),oakFloor(1,1));
+ floor.rotation.x=-Math.PI/2;floor.rotation.z=-ang;
+ floor.position.set((ax+bx)/2,.055,(az+bz)/2);sc.add(floor);
+ var ceil=new THREE.Mesh(new THREE.PlaneGeometry(4.85,len+.8),lm(0xffffff));
+ ceil.rotation.x=Math.PI/2;ceil.rotation.z=ang;
+ ceil.position.set((ax+bx)/2,4.06,(az+bz)/2);sc.add(ceil);
+}
+// Pasillos con muros continuos en inglete: sin tapas transversales ni salientes.
+// Se conserva el trazado recto + diagonal y el acceso a todas las salas.
+function lineIntersection(a,b,c,d){
+ var ux=b[0]-a[0],uz=b[1]-a[1],vx=d[0]-c[0],vz=d[1]-c[1];
+ var det=ux*vz-uz*vx;
+ if(Math.abs(det)<.00001)return[(b[0]+c[0])/2,(b[1]+c[1])/2];
+ var wx=c[0]-a[0],wz=c[1]-a[1],t=(wx*vz-wz*vx)/det;
+ return[a[0]+t*ux,a[1]+t*uz];
+}
+[-1,1].forEach(function(sign){
+ var p0=[sign*6.5,-14],p1=[sign*6.5,-17.5],p2=[sign*12,-21.2];
+ corridorFloor(p0[0],p0[1],p1[0],p1[1]);
+ corridorFloor(p1[0],p1[1],p2[0],p2[1]);
+ var dx1=p1[0]-p0[0],dz1=p1[1]-p0[1],l1=Math.hypot(dx1,dz1);
+ var dx2=p2[0]-p1[0],dz2=p2[1]-p1[1],l2=Math.hypot(dx2,dz2);
+ var n1=[-dz1/l1,dx1/l1],n2=[-dz2/l2,dx2/l2];
+ [-1,1].forEach(function(side){
+  var off=side*2.30;
+  var a=[p0[0]+n1[0]*off,p0[1]+n1[1]*off];
+  var b=[p1[0]+n1[0]*off,p1[1]+n1[1]*off];
+  var c=[p1[0]+n2[0]*off,p1[1]+n2[1]*off];
+  var d=[p2[0]+n2[0]*off,p2[1]+n2[1]*off];
+  var joint=lineIntersection(a,b,c,d);
+  corridorWall(a[0],a[1],joint[0],joint[1]);
+  corridorWall(joint[0],joint[1],d[0],d[1]);
+  // Unión final contra la pared longitudinal existente del ala, sin cerrar el paso.
+  var targetX=sign*12+side*3;
+  corridorWall(d[0],d[1],targetX,-23.4);
+  // Zócalos alineados con las paredes, sin tapar el pasillo.
+  function skirting(q,r){
+   var dx=r[0]-q[0],dz=r[1]-q[1],len=Math.hypot(dx,dz);
+   var base=new THREE.Mesh(new THREE.BoxGeometry(.21,.15,len+.04),lm(0xa69c8c));
+   base.position.set((q[0]+r[0])/2,.075,(q[1]+r[1])/2);
+   base.rotation.y=Math.atan2(dx,dz);sc.add(base);
+  }
+  skirting(a,joint);skirting(joint,d);
+  skirting(d,[sign*12+side*3,-23.4]);
+ });
+ // Cubierta plana continua recortada a la geometría del giro; sin vigas salientes.
+ var roofOutline=new THREE.Shape();
+ var polygon=[[sign*4.05,-13.95],[sign*8.95,-13.95],
+              [sign*8.95,-17.5],[sign*15.1,-20.05],
+              [sign*15.1,-23.5],[sign*8.9,-23.5],
+              [sign*4.05,-17.5]];
+ polygon.forEach(function(pt,i){if(i===0)roofOutline.moveTo(pt[0],pt[1]);else roofOutline.lineTo(pt[0],pt[1])});roofOutline.closePath();
+ var roof=new THREE.Mesh(new THREE.ShapeGeometry(roofOutline),lm(0xffffff));
+ roof.rotation.x=-Math.PI/2;roof.position.y=4.09;sc.add(roof);
+ // Piso de transición: cubre la unión diagonal sin bloquear el movimiento.
+ var patch=new THREE.Mesh(new THREE.PlaneGeometry(6.0,6.0),oakFloor(1,1));
+ patch.rotation.x=-Math.PI/2;patch.position.set(p1[0],.052,p1[1]);sc.add(patch);
+});
+// Arcos monumentales en los accesos del atrio a las cuatro alas.
+// Geometria decorativa, fuera del ancho util de paso.
+function atriumArch(axis,coord,center,color){
+ var radius=2.83,spring=1.37,mat=lm(color);
+ function pt(offset,y){return axis==='x'?new THREE.Vector3(coord,y,center+offset):new THREE.Vector3(center+offset,y,coord)}
+ [-1,1].forEach(function(side){
+  var at=pt(side*3.04,2.1);
+  var pillar=new THREE.Mesh(new THREE.BoxGeometry(axis==='x'?.18:.18,4.2,axis==='x'?.18:.18),mat);
+  pillar.position.copy(at);sc.add(pillar);
+  var cap=new THREE.Mesh(new THREE.BoxGeometry(.32,.15,.32),mat);
+  cap.position.copy(pt(side*3.04,spring));sc.add(cap);
+ });
+ var points=[];
+ for(var k=0;k<=48;k++){var a=Math.PI*k/48;points.push(pt(radius*Math.cos(a),spring+radius*Math.sin(a)))}
+ var curve=new THREE.CatmullRomCurve3(points);
+ sc.add(new THREE.Mesh(new THREE.TubeGeometry(curve,64,.09,8,false),mat));
+ // Paño superior continuo, con borde inferior curvo y paso completamente abierto.
+ // No usar un contorno que regrese al suelo: tapaba las cuatro entradas.
+ var upper=new THREE.Shape();
+ upper.moveTo(-3.0,9);upper.lineTo(3.0,9);upper.lineTo(3.0,spring);
+ upper.lineTo(radius,spring);
+ for(var h=0;h<=64;h++){
+  var theta=Math.PI*h/64;
+  upper.lineTo(radius*Math.cos(theta),spring+radius*Math.sin(theta));
+ }
+ upper.lineTo(-3.0,spring);upper.closePath();
+ var infill=new THREE.Mesh(new THREE.ShapeGeometry(upper),WH);
+ if(axis==='x'){infill.rotation.y=Math.PI/2;infill.position.set(coord,0,center)}
+ else {infill.position.set(center,0,coord)}
+ sc.add(infill);
+ // Segunda moldura para dar profundidad al arco.
+ var inner=[];
+ for(var j=0;j<=48;j++){var a=Math.PI*j/48;inner.push(pt(2.66*Math.cos(a),spring+2.66*Math.sin(a)))}
+ sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(inner),64,.025,6,false),mat));
+}
+function atriumArchSmall(z,x,color){
+ // Pared completa alrededor del vano: deja únicamente el hueco arqueado.
+ // Antes solo había moldura y por eso se veía el cielo encima de las entradas.
+ var r=1.88,spring=2.0,half=2.05;
+ var facade=new THREE.Shape();
+ facade.moveTo(-half,0);facade.lineTo(half,0);
+ facade.lineTo(half,9);facade.lineTo(-half,9);facade.closePath();
+ var opening=new THREE.Path();
+ opening.moveTo(-r,0);opening.lineTo(r,0);opening.lineTo(r,spring);
+ for(var i=0;i<=48;i++){
+  var t=Math.PI*i/48;
+  opening.lineTo(r*Math.cos(t),spring+r*Math.sin(t));
+ }
+ opening.lineTo(-r,0);opening.closePath();
+ facade.holes.push(opening);
+ var fill=new THREE.Mesh(new THREE.ShapeGeometry(facade,48),WH);
+ fill.position.set(x,0,z);
+ sc.add(fill);
+ [-1,1].forEach(function(side){
+  box(.15,3.9,.16,color,x+side*2.03,1.95,z);
+ });
+ var points=[];
+ for(var k=0;k<=48;k++){
+  var a=Math.PI*k/48;
+  points.push(new THREE.Vector3(x+r*Math.cos(a),spring+r*Math.sin(a),z+.025));
+ }
+ sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),64,.075,8,false),lm(color)));
+}
+// Rotulos de galeria en blanco marfil, tipografia editorial y acentos discretos.
+// Señalética de museo: letras clásicas, sin recuadros llamativos.
+function elegantLabel(title,subtitle,width,height){
+ return tm(tx(width,height,function(c){
+  c.clearRect(0,0,width,height);
+  var isRoom=width<700;
+  // Marfil mate, filete dorado envejecido y aire editorial.
+  c.fillStyle='rgba(243,237,225,.97)';rr(c,10,10,width-20,height-20,isRoom?5:7);c.fill();
+  c.strokeStyle='#a88b61';c.lineWidth=isRoom?2:2.5;c.stroke();
+  c.strokeStyle='rgba(126,96,62,.35)';c.lineWidth=1;
+  c.strokeRect(19,19,width-38,height-38);
+  c.textAlign='center';c.textBaseline='middle';
+  c.fillStyle='#362a25';c.font='bold '+Math.round(height*(isRoom?.37:.43))+'px Georgia,serif';
+  c.fillText(title,width/2,height*(isRoom?.44:.46),width*.86);
+  c.fillStyle='#856d50';
+  c.fillRect(width*.41,height*.67,width*.18,1.5);
+  if(subtitle){c.font='500 '+Math.round(height*(isRoom?.105:.115))+'px Arial,sans-serif';
+   c.fillText(subtitle.toUpperCase(),width/2,height*.81,width*.85)}
+ }));
+}
+var BURG=new THREE.MeshLambertMaterial({color:0xb74751,side:D2});
+var YELLOW_GALLERY=new THREE.MeshLambertMaterial({color:0xd5a13e,side:D2});
+var BLUE_GALLERY=new THREE.MeshLambertMaterial({color:0x3266a5,side:D2});
+function pathStripe(points,col){
+ var mat=cm(col); for(var j=1;j<points.length;j++){var a=points[j-1],b=points[j],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),ang=Math.atan2(dx,dz);var m=new THREE.Mesh(new THREE.PlaneGeometry(.65,len+.18),mat);m.rotation.x=-Math.PI/2;m.rotation.z=-ang;m.position.set((a[0]+b[0])/2,.085,(a[1]+b[1])/2);G.add(m);
+ for(var k=1.5;k<len;k+=3.2){var arrow=flr(.52,.65,bm(tx(64,80,function(c){c.fillStyle=hex(col);c.fillRect(0,0,64,80);c.fillStyle=col===0xFCD116?'#493300':'#ffffff';c.beginPath();c.moveTo(32,5);c.lineTo(57,39);c.lineTo(40,39);c.lineTo(40,74);c.lineTo(24,74);c.lineTo(24,39);c.lineTo(7,39);c.closePath();c.fill()})),a[0]+dx*k/len,.09,a[1]+dz*k/len,1);arrow.rotation.z=Math.atan2(-dx,-dz);}
+ }}
+pathStripe([[-5.7,0],[-14,0]],AL[0][1]);pathStripe([[5.7,0],[14,0]],AL[2][1]);
+[-1,1].forEach(function(q){pathStripe([[q*3.8,-4.3],[q*6.5,-9],[q*6.5,-17.5],[q*12,-21.2]],AL[q<0?1:3][1])});
+function ceilingTrim(x,z,w,d,y,col){[ -1,1].forEach(function(q){box(w,.07,.09,0xc6a15b,x,y,z+q*d/2);box(.09,.07,d,0xc6a15b,x+q*w/2,y,z);box(w-.35,.04,.12,col,x,y-.035,z+q*(d/2-.18));box(.12,.04,d-.35,col,x+q*(w/2-.18),y-.035,z)});}
+ceilingTrim(0,0,12,12,8.94,0x003893);ceilingTrim(0,0,10,10,8.92,0xCE1126);ceilingTrim(0,0,8,8,8.90,0xFCD116);
+function colombiaArt(n){return tx(570,720,function(g){
+var w=570,h=720,names=['Valle de Cocora','Cartagena de Indias','Sierra Nevada de Santa Marta','Caño Cristales','Paisaje cafetero','Desierto de la Tatacoa'];n=((n%6)+6)%6;
+function poly(points,color){g.fillStyle=color;g.beginPath();points.forEach(function(p,i){if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);});g.closePath();g.fill()}
+var sky=g.createLinearGradient(0,0,0,440);sky.addColorStop(0,n===5?'#d98964':'#78b5c5');sky.addColorStop(1,'#f9e3b5');g.fillStyle=sky;g.fillRect(0,0,w,h);g.fillStyle='#ffe3a0';g.beginPath();g.arc(440,110,49,0,7);g.fill();
+if(n===1){g.fillStyle='#77aeb5';g.fillRect(0,290,w,340);for(var j=0;j<7;j++){var x=j*84,y=310+(j%3)*30;g.fillStyle=['#d9a047','#e6c28b','#b95e43'][j%3];g.fillRect(x,y,80,230);poly([[x-5,y],[x+40,y-35],[x+85,y]],'#8b4437');g.fillStyle='#503e39';g.fillRect(x+28,y+120,25,110);g.fillRect(x+15,y+40,17,40);g.fillRect(x+48,y+40,17,40);}g.fillStyle='#d6b58b';g.fillRect(0,540,w,110);}
+else{poly([[0,350],[90,190],[175,290],[285,120],[410,310],[500,200],[570,300],[570,650],[0,650]],n===5?'#b66c4c':'#557e78');if(n===2)poly([[210,220],[285,120],[355,220],[305,200],[280,215],[255,195]],'#f7f2df');poly([[0,400],[130,300],[260,425],[410,320],[570,400],[570,650],[0,650]],n===5?'#c98855':'#73944f');poly([[0,510],[140,420],[320,490],[470,405],[570,450],[570,650],[0,650]],n===5?'#a65c40':'#355f42');if(n===3){poly([[300,400],[390,400],[260,500],[470,650],[100,650],[220,510]],'#b54b55');poly([[335,400],[365,400],[245,510],[370,650],[220,650],[225,510]],'#e6a55d');}if(n===0||n===4){for(var j=0;j<9;j++){var x=25+j*65,y=420+(j%3)*35;g.strokeStyle='#594d37';g.lineWidth=5;g.beginPath();g.moveTo(x,y+130);g.lineTo(x+8,y-50);g.stroke();for(var k=0;k<7;k++){var a=k*Math.PI/3.5;g.strokeStyle='#254c35';g.lineWidth=6;g.beginPath();g.moveTo(x+8,y-50);g.quadraticCurveTo(x+8+Math.cos(a)*30,y-80+Math.sin(a)*15,x+8+Math.cos(a)*48,y-45+Math.sin(a)*25);g.stroke();}}}}
+g.fillStyle='#f4e8ce';g.fillRect(0,650,w,70);g.fillStyle='#46382b';g.textAlign='center';g.font='bold 25px Georgia';g.fillText(names[n],285,680);g.font='15px Georgia';g.fillText('COLOMBIA · Ilustración paisajística',285,704);});}
+function motif(a,i){return bm(colombiaArt(a*3+i));}
+function wing(a){var g=new THREE.Group(),w=WG[a],col=AL[a][1],AC=lm(col),rs=P.filter(function(p){return p.a==a}),endZ=Math.min(-27,Math.min.apply(null,rs.map(function(p){return p.zr-6}))),length=-endZ,midZ=endZ/2,ink=a==1||a==2?'#ffffff':'#2c2300';
+g.position.set(w.x,0,w.z);g.rotation.y=w.t;sc.add(g);G=g;
+flr(6,length,oakFloor(1,length/8),0,0,midZ,1);pathStripe([[0,0],[0,endZ+1]],col);flr(6,length,lm(0xffffff),0,4,midZ,0);flr(.3,length-2,cm(0xfff8e8),0,3.99,midZ,0);
+wx(endZ,-3,3,0,4,WH);for(var bz=-3;bz>endZ;bz-=6){
+  // Luminaria rectangular empotrada, plana y sin vigas suspendidas.
+  flr(2.8,1.25,cm(0xfff9e8),0,3.985,bz,0);ceilingTrim(0,bz,4.8,4.8,3.94,col);
+  [-1.55,1.55].forEach(function(xx){box(.055,.035,1.45,0xd5cec2,xx,3.965,bz)});
+}
+pl(5.0,.93,elegantLabel(AL[a][0],'COLECCIÓN '+String(a+1).padStart(2,'0'),1024,200),0,2.40,endZ+.1);
+[-1,1].forEach(function(s){var c=0;rs.filter(function(p){return p.s==s}).forEach(function(p){var z=p.zr;wz(s*3,z+1.4,c,0,4,WH);c=z-1.4;wz(s*3,z-1.4,z+1.4,2.8,4,WH);galleryArch(s,z,col);pl(2.15,.61,elegantLabel('Sala '+String(p.i+1).padStart(2,'0'),'GALERÍA DE PERSONAJES',512,160),s*2.97,3.4,z,-s*Math.PI/2);var door=pl(2.75,2.75,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:D2}),s*2.95,1.38,z,-s*Math.PI/2);door.userData.room=p.i;DOORS.push(door)});wz(s*3,endZ,c,0,4,WH)});
+// Envolvente continua para ocultar los volumenes individuales desde fuera.
+[-1,1].forEach(function(ss){wz(ss*11.14,endZ,0,0,4.25,WH);
+ box(.42,.20,length,0xd5cbbd,ss*11.14,4.28,midZ)});
+ wx(endZ,-11.2,11.2,0,4.25,WH);
+ flr(22.6,length+.6,lm(0xe4ddd2),0,4.32,midZ,0);
+ // Exposiciones ligeras entre accesos, a lo largo del corredor.
+ [-5,-13.5,-16.1].forEach(function(zz,i){[-1,1].forEach(function(ss){
+  pl(1.16,1.50,cm(0xFCD116),ss*2.875,2.0,zz,-ss*Math.PI/2);
+  pl(1.08,1.42,cm(0x003893),ss*2.865,2.0,zz,-ss*Math.PI/2);
+  pl(1.00,1.34,cm(0xCE1126),ss*2.855,2.0,zz,-ss*Math.PI/2);
+  pl(.92,1.26,motif(a,i),ss*2.845,2.0,zz,-ss*Math.PI/2);
+ })});
+rs.forEach(function(p){var s=p.s,z=p.zr,ry=-s*Math.PI/2,x=s*10.9;
+wz(s*11,z-4,z+4,0,4,(a===1||a===3)?YELLOW_GALLERY:(a===0?BLUE_GALLERY:BURG));
+[-4,4].forEach(function(d){wx(z+d,Math.min(s*3,s*11),Math.max(s*3,s*11),0,4,(a===1||a===3)?YELLOW_GALLERY:(a===0?BLUE_GALLERY:BURG))});
+flr(8,8,oakFloor(1.3,1.3),s*7,0,z,1);flr(8,8,lm(0xffffff),s*7,4,z,0);flr(.25,6,cm(0xfff8e8),s*8,3.99,z,0);// Techo limpio con un panel luminoso empotrado.
+flr(2.7,2.1,cm(0xfff9eb),s*7,3.985,z,0);ceilingTrim(s*7,z,6.8,6.8,3.93,col);ceilingTrim(s*7,z,4.5,4.5,3.92,0xc6a15b);
+[-1.45,1.45].forEach(function(offset){box(.05,.035,2.25,0xd5cec2,s*7+offset,3.965,z)});
+flr(5,5,new THREE.MeshBasicMaterial({map:pool,transparent:true,depthWrite:false}),s*9,.02,z,1);
+box(.7,.45,2.4,0x2b2b29,s*8,.225,z);
+// Marcos originales a escala 2.53 x 3.02, una pieza por pared.
+var exhibits=[
+ {side:0,x:s*10.94,z:z-1.35,lx:s*10.94,lz:z+1.50,rot:ry},
+ {side:-1,x:s*5.75,z:z-3.80,lx:s*8.45,lz:z-3.80,rot:0},
+ {side:1,x:s*5.75,z:z+3.80,lx:s*8.45,lz:z+3.80,rot:Math.PI}
+];
+exhibits.forEach(function(e,k){
+ if(e.side===0){
+  box(.10,3.02,2.53,0xFCD116,e.x+s*.03,1.9,e.z);
+  box(.115,2.88,2.39,0x003893,e.x-s*.025,1.9,e.z);
+  box(.13,2.72,2.24,0xCE1126,e.x-s*.075,1.9,e.z);
+  pl(2.2,2.7,cm(0xfffdf7),e.x-s*.15,1.9,e.z,e.rot);
+  var photoMat=(p.i===2&&k===0&&!GALERIA[p.n])?new THREE.MeshBasicMaterial({color:0xffffff,map:exhibitImage(p,k),side:D2,depthTest:true}):null;
+   if(photoMat)gaboPhotoMaterial=photoMat;
+   var cuadro=pl(1.9,2.4,photoMat||new THREE.MeshBasicMaterial({map:exhibitImage(p,k),side:D2}),e.x-s*.205,1.9,e.z,e.rot);
+ cuadro.userData={i:p.i,k:k};CUADROS.push(cuadro);
+ }else{
+  var toward=-e.side; // Dirección hacia el interior de la sala.
+  box(2.53,3.02,.10,0xFCD116,e.x,1.9,e.z);
+  box(2.39,2.88,.115,0x003893,e.x,1.9,e.z+toward*.018);
+  box(2.24,2.72,.13,0xCE1126,e.x,1.9,e.z+toward*.040);
+  pl(2.2,2.7,cm(0xfffdf7),e.x,1.9,e.z+toward*.115,e.rot);
+  var cuadro=pl(1.9,2.4,new THREE.MeshBasicMaterial({map:exhibitImage(p,k),side:D2}),e.x,1.9,e.z+toward*.132,e.rot);
+ cuadro.userData={i:p.i,k:k};CUADROS.push(cuadro);
+ }
+ // Mantener proporción 0.8:0.56 original; sin deformación.
+ var label=pl(1.38,.88,tm(card(['Reseña','Obra','Crítica'][k],0x9b8055)),e.lx,1.9,e.lz+(e.side===0?0:-e.side*.145),e.rot);
+ label.userData={i:p.i,k:k};PL.push(label);
+ var lamp=new THREE.SpotLight(0xffdfb0,.75,10,Math.PI/5,.5,1.2);
+ lamp.position.set(s*8,3.75,z);lamp.target.position.set(e.x,1.9,e.z);
+ G.add(lamp);G.add(lamp.target);
+});
+if(p.n==='Simón Bolívar'){
+ // Sala conmemorativa de la Independencia: cenefa dorada, rótulo especial y pedestal.
+ var gold=lm(0xc6a15b);
+ box(.11,.11,7.7,0xc6a15b,s*10.94,3.78,z);
+ [-3.65,3.65].forEach(function(zz){box(7.5,.10,.10,0xc6a15b,s*7.1,3.78,z+zz)});
+ pl(2.65,.46,elegantLabel('SALA DE LA INDEPENDENCIA','',1024,230),s*10.84,3.73,z-1.35,ry);
+ box(1.55,.28,.75,0x8d7047,s*7.4,.18,z);
+ box(1.18,.08,.55,0xd4b778,s*7.4,.35,z);
+}
+// Nombre visible por encima del retrato, sin quedar tapado por el marco.
+var nameplate=pl(2.18,.57,tm(personNamePlate(p)),s*10.94,2.62,z+1.55,ry);
+// La placa inferior anterior se retiró para evitar solapamientos.
+
+});
+G=sc}
+for(var a=0;a<4;a++)wing(a);
+// Mantener la escena intacta durante el arranque; no recorrer ni ocultar mallas globalmente.
+var cam=new THREE.PerspectiveCamera(58,1,.1,220);cam.rotation.order='YXZ';cam.position.set(0,1.6,36);
+var yaw=0,pit=0,keys={},joy={x:0,y:0},tour=null,auto=null,open=false,snd=false;
+var r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));document.body.insertBefore(r.domElement,document.body.firstChild);
+var cv=r.domElement;
+function rs(){var w=document.body.clientWidth,h=document.body.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+function angd(a){return((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function loc(w,x,z){var g=WG[w],c=Math.cos(g.t),n=Math.sin(g.t),dx=x-g.x,dz=z-g.z;return[dx*c-dz*n,dx*n+dz*c]}
+function place(x,z){if(z>15&&Math.abs(x)<3.2)return{t:'o'};if(Math.abs(x)<=13.8&&Math.abs(z)<=13.8)return{t:'a'};
+if(z>=-23.5&&z<=-13.7&&(Math.abs(x-((z>=-17.5)?-6.5:(-6.5-5.5*((-z-17.5)/3.7))))<2.4||Math.abs(x-((z>=-17.5)?6.5:(6.5+5.5*((-z-17.5)/3.7))))<2.4))return{t:'a'};
+var best=null,bd=Infinity;for(var i=0;i<P.length;i++){var p=P[i],ll=loc(p.a,x,z),u=ll[0]*p.s;if(u>2.9&&u<10.8&&Math.abs(ll[1]-p.zr)<3.8){var dd=Math.hypot(x-p.cx,z-p.cz);if(dd<bd){bd=dd;best=p}}}if(best)return{t:'r',i:best.i};
+for(var w=0;w<4;w++){var l=loc(w,x,z);
+if(Math.abs(l[0])<=3.1&&l[1]<=1&&l[1]>=Math.min(-27,Math.min.apply(null,P.filter(function(p){return p.a===w}).map(function(p){return p.zr-6}))))return{t:'h',w:w}}
+return{t:'x'}}
+function ok(x,z){
+// Colisiones continuas: el umbral de las puertas se comparte entre pasillo y sala.
+// Antes había una franja inaccesible entre u=2.7 y u=2.9.
+if(Math.abs(x)<=13.8&&Math.abs(z)<=13.8)return true;
+if(z>=-23.5&&z<=-13.7&&(Math.abs(x-((z>=-17.5)?-6.5:(-6.5-5.5*((-z-17.5)/3.7))))<2.4||Math.abs(x-((z>=-17.5)?6.5:(6.5+5.5*((-z-17.5)/3.7))))<2.4))return true;
+
+if(z>15&&z<55&&Math.abs(x)<3.2)return true;
+
+if(z>13.8&&z<=15.5&&Math.abs(x)<3.1)return true;
+for(var w=0;w<4;w++){
+ var l=loc(w,x,z);
+ if(Math.abs(l[0])<=3.15&&l[1]>=Math.min(-27,Math.min.apply(null,P.filter(function(p){return p.a===w}).map(function(p){return p.zr-6})))+.6&&l[1]<=1.5)return true;
+ for(var i=0;i<P.length;i++){
+  var q=P[i];if(q.a!==w)continue;
+  var u=l[0]*q.s,d=Math.abs(l[1]-q.zr);
+  // Umbral de entrada continuo; se mantiene el límite lateral de cada sala.
+  if(u>=2.75&&u<=10.6&&d<3.7&&(u>=3.55||d<1.4))return true;
+ }
+}
+return false}
+function chain(p){if(p.t==='r'){var q=P[p.i];return[W(q.a,q.s*5.5,q.zr),W(q.a,0,q.zr),W(q.a,0,2)]}
+if(p.t==='h')return[W(p.w,0,2)];if(p.t==='o')return[[0,12]];return[]}
+function same(a,b){return a.t===b.t&&a.i===b.i&&a.w===b.w}
+function route(tx,tz){var c=place(cam.position.x,cam.position.z),t=place(tx,tz),q=[];
+if(!same(c,t))q=chain(c).concat(chain(t).reverse());q.push([tx,tz]);return q}
+loadGaboPhoto();
+var ac,mg,zg=[];
+function initAudio(){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=1;mg.connect(ac.destination)}
+function vo(i,on){var v=zg[i];
+if(on&&!v){var p=P[i],g=ac.createGain();g.gain.value=0;g.connect(mg);var rt=196*Math.pow(2,(i*5%12)/12),iv=i%2?[0,3,7,12]:[0,4,7,12],os=[];
+iv.forEach(function(s,j){var o=ac.createOscillator();o.type=(p.k==='art'||p.k==='cie')?'sine':'triangle';o.frequency.value=rt*Math.pow(2,s/12);var og=ac.createGain();og.gain.value=.25;o.connect(og);og.connect(g);
+var l=ac.createOscillator();l.frequency.value=1+(i%5)*.6+j*.3;var lg=ac.createGain();lg.gain.value=.12;l.connect(lg);lg.connect(og.gain);l.start();o.start();os.push(o,l)});
+zg[i]={g:g,o:os}}
+else if(!on&&v){v.o.forEach(function(o){o.stop()});zg[i]=null}}
+
+ // Cumbia caribeña ORIGINAL de prueba, con bajo, guacharaca, tambora y melodía tipo gaita.
+ // Se activa automáticamente al acercarse a la sala de Gabriel García Márquez.
+ var gaboMusic=false,gaboNext=0,gaboBeat=0;
+ function gaboTone(freq,at,dur,type,volume,attack){
+  if(!ac)return;
+  var o=ac.createOscillator(),g=ac.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(freq,at);
+  g.gain.setValueAtTime(.0001,at);
+  g.gain.exponentialRampToValueAtTime(Math.max(.001,volume),at+(attack||.012));
+  g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+  o.connect(g);g.connect(mg);o.start(at);o.stop(at+dur+.02);
+ }
+ function gaboPerc(at,kind,vol){
+  if(!ac)return;
+  var len=kind==='scrape'?.115:.14;
+  var buffer=ac.createBuffer(1,Math.floor(ac.sampleRate*len),ac.sampleRate);
+  var data=buffer.getChannelData(0);
+  for(var i=0;i<data.length;i++){
+   var t=i/ac.sampleRate;
+   var grain=kind==='scrape'?Math.sin(2*Math.PI*95*t):1;
+   data[i]=(Math.random()*2-1)*grain*Math.exp(-t*(kind==='scrape'?17:29));
+  }
+  var n=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
+  n.buffer=buffer;filter.type=kind==='scrape'?'highpass':'bandpass';
+  filter.frequency.value=kind==='scrape'?1800:430;
+  gain.gain.value=vol;n.connect(filter);filter.connect(gain);gain.connect(mg);
+  n.start(at);
+ }
+ function gaboRhythm(){
+  if(!ac||!gaboMusic||!snd)return;
+  var now=ac.currentTime;if(gaboNext<now)gaboNext=now+.035;
+  // 100 BPM, subdivisión de corcheas. Frase propia, no reproduce una canción existente.
+  var lead=[659.25,0,783.99,880,783.99,659.25,587.33,0,
+            659.25,783.99,987.77,880,783.99,0,659.25,587.33,
+            587.33,0,659.25,783.99,880,783.99,659.25,0,
+            587.33,659.25,783.99,659.25,587.33,523.25,493.88,0];
+  var bass=[130.81,0,196,0,146.83,0,196,0,130.81,0,196,0,146.83,0,196,0];
+  while(gaboNext<now+.24){
+   var b=gaboBeat++%32,step=b%16;
+   if(lead[b])gaboTone(lead[b],gaboNext,.22,'sine',.115,.028);
+   if(step%2===0)gaboTone(bass[step],gaboNext,.26,'triangle',.16);
+   if(step%4===0)gaboTone(92.5,gaboNext,.115,'sine',.19);
+   if(step%4===2)gaboPerc(gaboNext,'drum',.12);
+   gaboPerc(gaboNext,'scrape',step%2===0?.065:.04);
+   if(step===7||step===15)gaboTone(392,gaboNext,.12,'triangle',.045);
+   gaboNext+=.30;
+  }
+ }
+ function setGaboMusic(on){
+  if(on===gaboMusic)return;
+  gaboMusic=on;gaboNext=0;gaboBeat=0;
+  if(on&&ac&&ac.state==='suspended')ac.resume();
+ }
+var fi=$('ficha'),cap=$('cap');
+var autoFichaActual='',autoFichaBloqueada='';
+var FICHAS_DOCUMENTO={"Gabriel García Márquez":{"resena":"Nacido en Aracataca, Magdalena, el 6 de marzo de 1927 y fallecido en Ciudad de México el 17 de abril de 2014 (87 años). Periodista, cuentista y novelista, fue el máximo exponente del Realismo Mágico y ganador del Premio Nobel de Literatura en 1982. Su trascendencia para Colombia radica en haber universalizado la cultura del Caribe colombiano, convirtiendo los relatos orales de su infancia en el espejo literario con el que el mundo entero, entendió la historia y la identidad de América Latina.","obra":"Revolucionó la narrativa del siglo XX al integrar lo insólito y lo mítico dentro de la cotidianidad sin explicaciones lógicas, demostrando que la imaginación es el vehículo más crudo para revelar la verdad histórica.","cima":"Cien años de soledad (1967) · El otoño del patriarca (1975). Consolidaron un lenguaje propio para el continente y narraron la condena de la soledad y el poder absoluto en la historia latinoamericana.","critica":"Para García Márquez, la realidad política y social de América Latina era tan desmesurada y violenta que el realismo racional europeo resultaba insuficiente para narrarla. Su obra denuncia cómo las élites, el sectarismo político y la amnesia histórica condenan a los pueblos a repetir cíclicamente sus propias tragedias y guerras fratricidas."},"Álvaro Mutis":{"resena":"Nacido en Bogotá el 25 de agosto de 1923 y fallecido en Ciudad de México el 22 de septiembre de 2013 (90 años). Poeta y novelista fundamental de la lengua española, ganador del Premio Cervantes (2001) y el Premio Príncipe de Asturias (1997). Aunque vivió gran parte de su vida en el exterior, su universo literario germinó en las fincas cafeteras del Tolima, dotando a las letras colombianas de una dimensión existencial, cosmopolita y profundamente filosófica que rompió con el costumbrismo local.","obra":"Construyó una mitología literaria alrededor de la errancia y el desarraigo, creando un arquetipo universal que dialoga de tú a tú con los grandes viajeros de la literatura clásica.","cima":"La nieve del Almirante (1986) · Summa de Maqroll el Gaviero (1973). Dieron vida a Maqroll el Gaviero, uno de los personajes más complejos y estudiados de la narrativa hispanoamericana del siglo XX.","critica":"Mutis mantuvo un escepticismo radical frente al optimismo ingenuo de la modernidad, el progreso técnico y las democracias contemporáneas. Su mirada del mundo reivindicaba la dignidad del fracaso, la fugacidad de toda empresa humana y la inevitabilidad de la decadencia frente a una sociedad obsesionada con el éxito material."},"Fernando Botero":{"resena":"Nacido en Medellín el 19 de abril de 1932 y fallecido en Mónaco el 15 de septiembre de 2023 (91 años). Pintor, dibujante y escultor autodidacta. Es el artista plástico colombiano de mayor proyección global; su trascendencia radica en haber creado un estilo visual propio —el Boterismo— que llevó el arte latinoamericano a las plazas y museos más prestigiosos de Europa, Asia y Norteamérica.","obra":"Investigó la exaltación del volumen y la proporción clásica del Renacimiento italiano para construir una estética monumental donde la forma adquiere un peso simbólico y expresivo único.","cima":"Serie Abu Ghraib (2005) · La muerte de Pablo Escobar (1999). Demostraron que su lenguaje volumétrico no era un capricho decorativo, sino una herramienta contundente para documentar el horror y la tragedia contemporánea.","critica":"Detrás de la aparente sensualidad y monumentalidad de sus figuras, Botero ejerció una crítica mordaz contra el abuso de poder, la hipocresía de las instituciones religiosas y militares, y la brutalidad de la violencia política tanto en Colombia como en los conflictos bélicos internacionales."},"Rogelio Salmona":{"resena":"Nacido en París el 28 de abril de 1929 y fallecido en Bogotá el 3 de octubre de 2007 (78 años). Arquitecto colombiano formado junto a Le Corbusier en Francia. Transformó la fisonomía urbana de Colombia al rechazar la importación acrítica de modelos extranjeros y crear una arquitectura profundamente ligada a la geografía andina, la luz de la sabana y el uso maestro del ladrillo.","obra":"Integró el ladrillo artesanal, los recorridos abiertos, la vegetación nativa y los espejos de agua como elementos estructurales que dialogan con la topografía de los cerros.","cima":"Torres del Parque (1970) · Centro Cultural Gabriel García Márquez (2008). Le valieron el Premio Alvar Aalto (2003), convirtiéndolo en el único latinoamericano en recibir este galardón mundial de arquitectura.","critica":"Salmona criticó duramente el urbanismo salvaje, la especulación inmobiliaria y la privatización del espacio público que deshumanizan las ciudades modernas. Defendía que la arquitectura debía ser un acto ético y poético al servicio del encuentro ciudadano y la memoria del paisaje."},"Doris Salcedo":{"resena":"Nacida en Bogotá el 7 de enero de 1957 (69 años, viva). Escultora y artista conceptual de renombre internacional, ganadora del Premio Velázquez de Artes Plásticas. Su importancia para Colombia reside en haber convertido el arte contemporáneo en un vehículo de memoria histórica, llevando el testimonio silencioso de las víctimas del conflicto armado a los museos más influyentes del planeta.","obra":"Utiliza objetos domésticos cargados de memoria humana (muebles, ropa, cabello, ceniza) e intervenciones arquitectónicas monumentales para materializar la ausencia y la pérdida.","cima":"Shibboleth (2007) · Fragmentos (2018). La primera abrió una grieta física de 167 metros en la Tate Modern de Londres para simbolizar la exclusión social; la segunda fundió armas entregadas por las FARC en un espacio de memoria pública.","critica":"Su obra cuestiona la indiferencia de las sociedades privilegiadas frente al dolor ajeno, la fractura social causada por el racismo y la exclusión, y la incapacidad del Estado para garantizar un duelo digno y justicia real a los desaparecidos."},"Alejandro Obregón":{"resena":"Nacido en Barcelona, España, el 4 de junio de 1920 y fallecido en Cartagena el 11 de febrero de 1992 (71 años). Pintor nacionalizado colombiano, considerado el padre del arte moderno en el país. Su aporte histórico consistió en liberar la pintura colombiana del academicismo rígido, fusionando el expresionismo internacional con la fuerza visual, la fauna y la luz del trópico.","obra":"Creó una gramática visual explosiva donde cóndores, barracudas y paisajes andinos y caribeños se convierten en símbolos dramáticos de libertad, resistencia y duelo.","cima":"Violencia (1962) · Maten al estudiante (1956). Marcaron un hito en el arte latinoamericano al denunciar con fuerza expresionista la represión estatal y la crueldad de la violencia bipartidista.","critica":"Obregón rechazó el arte decorativo y complaciente, asumiendo una postura inconforme frente a la barbarie política de mediados del siglo XX. Para él, la violencia en Colombia no era un accidente pasajero, sino una tragedia telúrica que desfiguraba tanto al ser humano como a la naturaleza."},"Rodolfo Llinás":{"resena":"Nacido en Bogotá el 16 de diciembre de 1934 (91 años, vivo). Médico neurofisiólogo, pionero mundial en el estudio del cerebro y exdirector del programa científico Neurolab de la NASA. Es el científico colombiano más influyente de la época contemporánea, referente obligatorio en la electrofisiología neuronal y en la comprensión biológica de la mente humana.","obra":"Descubrió las propiedades eléctricas intrínsecas de las neuronas y formuló la \"Ley de Llinás\", demostrando que el cerebro funciona como un sistema cerrado que genera internamente su propia realidad perceptual.","cima":"El cerebro y el mito del yo (2001). Desmitificó el concepto metafísico de la mente y explicó cómo la conciencia emerge de la oscilación eléctrica organizada de las redes neuronales.","critica":"Llinás ha sido un crítico implacable del atraso educativo y del desprecio institucional por la ciencia en Colombia. Sostiene que la falta de pensamiento crítico y el apego al dogmatismo y la superstición condenan a los países en desarrollo a la dependencia intelectual y a la crisis social permanente."},"Julio Garavito":{"resena":"Nacido en Bogotá el 5 de enero de 1865 y fallecido en la misma ciudad el 24 de octubre de 1920 (55 años). Astrónomo, matemático, ingeniero y director del Observatorio Astronómico Nacional. Representa el nacimiento del rigor científico moderno en Colombia, logrando reconocimiento internacional por sus cálculos de mecánica celeste a pesar del aislamiento técnico del país en el siglo XIX.","obra":"Desarrolló complejos métodos matemáticos para calcular las perturbaciones de la órbita lunar y determinar con exactitud las coordenadas geográficas de Colombia.","cima":"Fórmulas definitivas para el cálculo de los movimientos de la Luna (1915). Su rigor en mecánica celeste llevó a la Unión Astronómica Internacional a nombrar en su honor un cráter en la cara oculta de la Luna.","critica":"Denunció que las guerras civiles y la inestabilidad política de Colombia eran consecuencia directa del abandono de las ciencias exactas y del predominio de una retórica política vacía. Defendía que la verdadera soberanía nacional exigía rigor matemático y educación técnica."},"León de Greiff":{"resena":"Nacido en Medellín el 22 de julio de 1895 y fallecido en Bogotá el 11 de julio de 1976 (80 años). Poeta vanguardista y cofundador del grupo literario Los Panidas. Es una figura capital para Colombia porque dinamitó la poesía académica y solemne de principios del siglo XX, introduciendo una libertad formal, musical y léxica sin precedentes en la lengua castellana.","obra":"Transformó el idioma español en una partitura sinfónica, mezclando arcaísmos, neologismos, ironía y erudición musical para crear un universo poético hermético e inimitable.","cima":"Tergiversaciones (1925) · Libro de relatos (1975). Rompieron los moldes métricos tradicionales de América Latina e inauguraron la vanguardia poética en el país.","critica":"De Greiff rechazó frontalmente la moral burguesa, el utilitarismo provinciano y la superficialidad de una sociedad medida por el dinero y las apariencias. Asumió la poesía como una trinchera de rebeldía estética y aislamiento voluntario frente a la vulgaridad del mundo moderno."},"Manuel Elkin Patarroyo":{"resena":"Nacido en Ataco, Tolima, el 3 de noviembre de 1946 (80 años, vivo). Médico inmunólogo y fundador del Instituto de Inmunología de Colombia. Su trascendencia histórica radica en haber puesto a la ciencia colombiana en el debate médico mundial al desarrollar el primer prototipo de vacuna sintética contra la malaria y donar su patente a la Organización Mundial de la Salud.","obra":"Pionero en el diseño molecular racional mediante síntesis química de péptidos, demostrando que es posible fabricar fragmentos proteicos artificiales para entrenar al sistema inmune sin cultivar patógenos vivos.","cima":"Desarrollo de la vacuna sintética SPF66 (1987). Aunque su eficacia en campo generó debates científicos, sentó las bases metodológicas de la inmunología sintética moderna.","critica":"Cuestionó abiertamente el modelo comercial de la industria farmacéutica global, señalando que las enfermedades endémicas de los países empobrecidos son ignoradas por la investigación privada al no representar mercados financieramente rentables."},"Ana María Rey":{"resena":"Nacida en Bogotá el 23 de febrero de 1976 (50 años, viva). Física teórica, egresada de la Universidad de los Andes e investigadora en JILA (instituto conjunto de la Universidad de Colorado en Boulder y el NIST). Es una de las científicas contemporáneas más influyentes del mundo en óptica atómica y física cuántica; recibió la prestigiosa \"Beca de los Genios\" de la Fundación MacArthur (2013) y el premio Maria Goeppert-Mayer, demostrando que el talento científico formado en Colombia puede liderar la frontera del conocimiento físico global.","obra":"Desarrolló modelos teóricos fundamentales para controlar átomos ultrafríos mediante láseres y comprender el entrelazamiento cuántico, permitiendo la creación de los relojes atómicos ópticos más precisos jamás construidos por el ser humano.","cima":"Relojes atómicos ópticos de red de estroncio (2014) · Simulación cuántica de magnetismo con átomos ultrafríos (2013). Redefinieron la precisión en la medición del tiempo y la gravedad, sentando las bases físicas para la futura computación cuántica y las pruebas experimentales de la relatividad general.","critica":"Defiende la cooperación científica abierta y el acceso equitativo a la educación de alta calidad frente a las brechas estructurales que marginan a los países en desarrollo y a las mujeres en las ciencias exactas. Sostiene que el avance de la humanidad no depende de la fuerza industrial, sino de la capacidad de comprender las leyes invisibles de la naturaleza mediante el rigor matemático y la curiosidad intelectual."},"Lucho Bermúdez":{"resena":"Nacido en El Carmen de Bolívar el 25 de enero de 1912 y fallecido en Bogotá el 23 de abril de 1994 (82 años). Compositor, clarinetista y director de orquesta. Transformó la identidad sonora de Colombia al dignificar los ritmos tradicionales del Caribe —históricamente marginados por las élites andinas— y convertirlos en el lenguaje musical nacional con proyección internacional.","obra":"Fusionó la estructura rítmica de la cumbia, el porro y el fandango con los arreglos instrumentales de las grandes orquestas de jazz (Big Bands), creando un sonido sofisticado y universal.","cima":"Colombia, tierra querida (1970) · Prende la vela (1945). Consolidaron el canon de la música tropical colombiana y llevaron el folclor del Caribe a los escenarios de América Latina.","critica":"Desafió el centralismo cultural y los prejuicios raciales y clasistas de la sociedad colombiana de mediados del siglo XX, demostrando que la música de raíz afroindígena poseía la misma riqueza armónica que cualquier género académico o internacional."},"Totó la Momposina":{"resena":"Nacida en Talaigua Nuevo, Bolívar, el 1 de agosto de 1940 (86 años, viva). Cantadora, bailarina e investigadora de la música tradicional del Caribe colombiano. Es la máxima embajadora mundial de la música de raíz del país, llevando la herencia sonora triétnica (indígena, africana y española) a los escenarios más exigentes de Europa y América.","obra":"Preservó y proyectó globalmente los cantos de tambora, bullerengue, chalupa y cumbia pura, manteniendo intacta su fuerza ritual y comunitaria.","cima":"Álbum La Candela Viva (1993). Grabado bajo el sello Real World de Peter Gabriel, introdujo la música tradicional pura de Colombia en el circuito global de la World Music.","critica":"Reivindicó la memoria oral y el papel de las mujeres cantadoras frente al olvido institucional y la homogenización de la industria musical comercial, defendiendo el folclor no como una pieza de museo estática, sino como una resistencia viva de los pueblos ribereños."},"Lucho Herrera":{"resena":"Nacido en Fusagasugá, Cundinamarca, el 4 de mayo de 1961 (65 años, vivo). Exciclista profesional conocido como el \"Jardinerito de Fusagasugá\". Cambió la historia del deporte nacional y mundial al convertirse en el primer latinoamericano en ganar una de las tres Grandes Vueltas del ciclismo europeo, rompiendo décadas de hegemonía de los atletas europeos.","obra":"Redefinió la estrategia de la alta montaña en el ciclismo mundial con un estilo de escalada explosivo y resistente, abriendo las puertas del pelotón internacional a toda una generación de ciclistas latinoamericanos.","cima":"Título de la Vuelta a España (1987) · Victoria en L'Alpe d'Huez en el Tour de Francia (1984). Demostraron al mundo que los escaladores andinos podían conquistar las cimas más míticas del ciclismo global.","critica":"Su trayectoria evidenció el contraste entre la tenacidad individual del deportista formado en condiciones precarias y el abandono histórico del Estado hacia el deporte rural y las regiones olvidadas del país."},"Egan Bernal":{"resena":"Nacido en Bogotá el 13 de enero de 1997 (29 años, vivo). Ciclista profesional formado en Zipaquirá, Cundinamarca. Hizo historia universal al convertirse en el primer latinoamericano en ganar el Tour de Francia (2019), la competencia ciclística más prestigiosa y exigente del planeta, además de conquistar el Giro de Italia en 2021.","obra":"Consolidó la madurez definitiva del ciclismo colombiano en la élite mundial, combinando dominio en la alta montaña con solidez técnica en las grandes vueltas por etapas.","cima":"Campeón del Tour de Francia (2019) · Campeón del Giro de Italia (2021). Culminó una búsqueda histórica de décadas para el deporte latinoamericano al conquistar las dos carreras más emblemáticas del ciclismo mundial.","critica":"Su figura encarna la capacidad de resiliencia frente a la adversidad extrema —tanto en el deporte de alta competencia como tras su grave accidente en 2022—, contrastando con el uso oportunista que los sectores políticos suelen hacer de los triunfos deportivos para ocultar las crisis estructurales del país."},"Nicolás Gómez Dávila":{"resena":"Nacido en Bogotá el 18 de mayo de 1913 y fallecido en la misma ciudad el 17 de mayo de 1994 (80 años). Filósofo, ensayista y erudito autodidacta que vivió recluido en su biblioteca personal de más de treinta mil volúmenes. Es el pensador colombiano con mayor reconocimiento en los círculos filosóficos europeos (especialmente en Alemania e Italia), demostrando que desde la periferia intelectual del país se podía formular una crítica aguda y universal contra el pensamiento moderno.","critica":"Se definió a sí mismo como un \"reaccionario auténtico\", oponiéndose frontalmente al materialismo, al culto al progreso tecnológico, a la masificación cultural y a la democracia moderna, a los que consideraba formas de degradación espiritual. Sostenía que el mundo moderno había reemplazado la sabiduría y la belleza por la utilidad y el número.","obra":"Renunció a los tratados académicos extensos para cultivar el aforismo de alta precisión quirúrgica, logrando condensar siglos de historia, teología y estética en sentencias breves e implacables.","cima":"Escolios a un texto implícito (1977) · Notas (1954). Constituyen el cuerpo aforístico más riguroso y original escrito en Colombia, estudiado internacionalmente por su lucidez crítica frente a la modernidad."},"Salomón Hakim":{"resena":"Nacido en Barranquilla el 4 de junio de 1922 y fallecido en Bogotá el 5 de mayo de 2011 (88 años). Médico neurocirujano, investigador e inventor. Revolucionó la neurología mundial desde Bogotá al identificar una enfermedad cerebral antes confundida con demencia senil incurable y diseñar el dispositivo mecánico para revertirla.","critica":"Defendió la observación clínica rigurosa y el ingenio artesanal frente a la inercia de la medicina convencional, demostrando que muchos diagnósticos catalogados como \"irreversibles\" obedecen a la falta de comprensión de las leyes físicas que rigen el cuerpo humano.","obra":"Aplicó principios de la mecánica de fluidos al cerebro humano para descubrir la Hidrocefalia de Presión Normal y fabricar una válvula unidireccional regulable implantada hoy en hospitales de todo el planeta.","cima":"Válvula de derivación de Hakim (1964) · Descripción de la Hidrocefalia de Presión Normal (1965). Ha salvado la vida y devuelto la lucidez a cientos de miles de pacientes en todo el mundo."},"Antonio Cervantes «Pambelé»":{"resena":"Nacido en San Basilio de Palenque, Bolívar, el 23 de diciembre de 1945 (80 años, vivo). Boxeador profesional y primer campeón mundial de la historia de Colombia, tras conquistar el título wélter junior de la Asociación Mundial de Boxeo en 1972 y defenderlo con éxito en 18 ocasiones. Su trascendencia supera el ámbito deportivo: dignificó la identidad afrocolombiana y puso por primera vez al país en la cúspide del deporte mundial desde la periferia más olvidada de la nación.","critica":"La vida de Pambelé expone la hipocresía estructural de las élites y el Estado colombiano, que celebran los triunfos individuales de sus ciudadanos marginados para obtener rédito político, pero abandonan sus comunidades a la miseria y desechan al ídolo cuando llega el declive. Su célebre exigencia de luz y agua potable para Palenque ante el presidente de la República desnudó el racismo y el abandono estatal hacia los territorios ancestrales.","obra":"Transformó la técnica del boxeo latinoamericano con un estilo estilizado, de largo alcance y pegada demoledora, ingresando al Salón Internacional de la Fama del Boxeo en Canastota, Nueva York (1998).","cima":"Título Mundial Peso Wélter Junior AMB (1972) · 18 defensas titulares exitosas (1972–1980). Rompieron el complejo de inferioridad histórico del deporte colombiano y abrieron el camino para toda una generación de campeones mundiales del Caribe."},"Simón Bolívar":{"resena":"Nacido en Caracas el 24 de julio de 1783 y fallecido en Santa Marta el 17 de diciembre de 1830. Simón Bolívar fue un militar, estadista y figura central de las independencias de Venezuela, Nueva Granada, Ecuador, Perú y Bolivia. Lideró campañas decisivas contra el dominio español y defendió la creación de una gran república que uniera varios territorios de la antigua América española. En la historia de Colombia destaca su participación en la campaña libertadora de 1819 y su papel en la formación de la Gran Colombia.","obra":"La espada de Simón Bolívar representa su liderazgo durante las campañas de independencia de la América española. Más que un arma de combate, se convirtió en un símbolo de la lucha por la libertad, la ruptura con el dominio colonial y el ideal de unión entre los nuevos pueblos republicanos. En la memoria histórica de Colombia, la espada del Libertador evoca tanto sus victorias militares como el compromiso de construir una nación soberana.","cima":"La espada de Bolívar: símbolo histórico de la Independencia. Su significado está ligado a la Campaña Libertadora de 1819 y a la batalla de Boyacá. A lo largo del tiempo, la espada ha adquirido también una dimensión política y cultural, como emblema de libertad, soberanía y memoria nacional.","critica":"Su proyecto de unidad americana y emancipación convivió con tensiones entre el ideal republicano y el ejercicio de un poder ejecutivo fuerte. Sus propuestas de presidencia vitalicia y sus decisiones políticas generaron controversias entre sus contemporáneos. Su figura permite reflexionar tanto sobre el valor de la independencia como sobre los límites del liderazgo personal y las dificultades de construir instituciones democráticas duraderas."}};
+function escapeFicha(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(i,k){
+ var pc=place(cam.position.x,cam.position.z);if(pc.t!=='r'||pc.i!==i)return;var p=P[i],d=FICHAS_DOCUMENTO[p.n],col=['#003893','#FCD116','#CE1126'][k],ink=['#003893','#8a6d00','#CE1126'][k];
+ var t=['Reseña','Obra','Crítica'][k],body='';
+ if(d){
+  if(k===0)body='<p>'+escapeFicha(d.resena)+'</p>';
+  else if(k===1)body='<p>'+escapeFicha(d.obra)+'</p><div class="bx" style="--c:'+col+'"><b>Obra cima / Logro destacado</b><span>'+escapeFicha(d.cima)+'</span></div>';
+  else body='<p>'+escapeFicha(d.critica)+'</p>';
+ }else body='<p>Información no disponible en el documento.</p>';
+ fi.innerHTML='<i class="bar" style="background:'+col+'"></i><div class="in"><div class="eb" style="color:'+ink+'">'+t+'</div><h2>'+escapeFicha(p.n)+'</h2><div class="sub">'+escapeFicha(p.r)+' · '+escapeFicha(AL[p.a][0])+'</div>'+body+'<button id="cl">Cerrar</button></div>';
+ var fotos=GALERIA[p.n]&&GALERIA[p.n][k];if(fotos&&fotos.length){var gal=document.createElement('div');gal.style.cssText='margin:15px 0;text-align:center';gal.innerHTML='<img style="width:100%;height: min(34vh,300px);object-fit:contain;background:#eee8dc" alt="Imagen de la exposición"><div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:8px"><button type="button">‹ Anterior</button><span></span><button type="button">Siguiente ›</button></div>';var j=0,img=gal.querySelector('img'),bs=gal.querySelectorAll('button'),count=gal.querySelector('span');function draw(){img.src=fotos[j];count.textContent=(j+1)+' / '+fotos.length}bs[0].onclick=function(){j=(j+fotos.length-1)%fotos.length;draw()};bs[1].onclick=function(){j=(j+1)%fotos.length;draw()};draw();if(FUENTES[p.n]){var det=document.createElement('details'),sum=document.createElement('summary'),pre=document.createElement('div');sum.textContent='Fuentes fotográficas';pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font-size:12px';pre.textContent=FUENTES[p.n];det.append(sum,pre);gal.append(det)}$('cl').before(gal);}
+ autoFichaActual=i+':'+k;fi.style.display='block';open=true;auto=null;$('cl').onclick=hide;
+}
+function hide(){if(autoFichaActual)autoFichaBloqueada=autoFichaActual;fi.style.display='none';open=false;autoFichaActual=''}
+function enterRoom(i){var p=P[i],q=W(p.a,p.s*7,p.zr);if(tour)stopTour();auto=null;hide();cam.position.set(q[0],1.6,q[1]);yaw=p.yaw;pit=0;roomMenu.style.display='none'}
+var roomsBtn=document.createElement('button');roomsBtn.textContent='Elegir sala';$('tools').appendChild(roomsBtn);
+var atriumBtn=document.createElement('button');atriumBtn.textContent='Ir al atrio';$('tools').appendChild(atriumBtn);
+var roomMenu=document.createElement('div');roomMenu.className='pnl';roomMenu.style.cssText='display:none;position:absolute;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);width:min(570px,calc(100% - 28px));max-height:80vh;overflow:auto;padding:20px';
+roomMenu.innerHTML='<h2 style="font:700 30px Cormorant Garamond,serif;margin:0 0 12px">Selecciona un ala y una sala</h2>'+AL.map(function(a,w){return '<h3 style="margin:15px 0 7px">Ala '+(w+1)+' · '+a[0]+'</h3>'+P.filter(function(p){return p.a===w}).map(function(p){return '<button data-room="'+p.i+'" style="margin:4px;background:#e9dfcb;color:#352719;border-radius:9px">'+(p.i+1)+'. '+p.n+'</button>'}).join('')}).join('')+'<p><button id="closeRooms">Cerrar</button></p>';
+document.body.appendChild(roomMenu);
+roomsBtn.onclick=function(){roomMenu.style.display=roomMenu.style.display==='none'?'block':'none'};
+atriumBtn.onclick=function(){if(tour)stopTour();auto=null;hide();cam.position.set(0,1.6,6);yaw=0;pit=0;roomMenu.style.display='none'};
+roomMenu.onclick=function(e){var b=e.target.closest('[data-room]');if(b)enterRoom(+b.dataset.room);else if(e.target.id==='closeRooms')roomMenu.style.display='none'};
+var rc=new THREE.Raycaster(),fp=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+function pick(e){var b=cv.getBoundingClientRect();rc.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1),cam);
+var pc=place(cam.position.x,cam.position.z); var hits=pc.t==='r'?rc.intersectObjects(CUADROS.concat(PL).filter(function(o){return o.userData.i===pc.i})):[]; if(hits.length){var h=hits[0];show(h.object.userData.i,h.object.userData.k);return}
+var doorHit=rc.intersectObjects(DOORS)[0];if(doorHit){enterRoom(doorHit.object.userData.room);return}
+var pt=new THREE.Vector3();if(rc.ray.intersectPlane(fp,pt)&&ok(pt.x,pt.z))auto={q:route(pt.x,pt.z),sp:5}}
+var ptr={},jr=$('jr'),jk=$('jk');
+cv.addEventListener('pointerdown',function(e){if(open||roomMenu.style.display!=='none')return;if(tour)stopTour();auto=null;cv.setPointerCapture(e.pointerId);
+var j=e.pointerType==='touch'&&e.clientX<cv.clientWidth*.4;ptr[e.pointerId]={j:j,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:Date.now()};
+if(j){jr.style.display=jk.style.display='block';jr.style.left=(e.clientX-40)+'px';jr.style.top=(e.clientY-40)+'px';jk.style.left=(e.clientX-17)+'px';jk.style.top=(e.clientY-17)+'px'}});
+cv.addEventListener('pointermove',function(e){var q=ptr[e.pointerId];if(!q)return;
+if(q.j){joy.x=clamp((e.clientX-q.x0)/40,-1,1);joy.y=clamp((e.clientY-q.y0)/40,-1,1);jk.style.left=(q.x0+joy.x*30-17)+'px';jk.style.top=(q.y0+joy.y*30-17)+'px'}
+else{yaw+=(e.clientX-q.x)*.005;pit=clamp(pit+(e.clientY-q.y)*.005,-.6,.6);q.x=e.clientX;q.y=e.clientY}});
+function up(e){var q=ptr[e.pointerId];if(!q)return;
+if(q.j){joy.x=joy.y=0;jr.style.display=jk.style.display='none'}
+else if(e.type==='pointerup'&&Math.hypot(e.clientX-q.x0,e.clientY-q.y0)<6&&Date.now()-q.t<500)pick(e);
+delete ptr[e.pointerId]}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+addEventListener('keydown',function(e){keys[e.code]=1;if(e.code==='Escape'){hide();roomMenu.style.display='none'}if(/^(Key[WASD]|Arrow)/.test(e.code)){if(tour)stopTour();auto=null}if(/^Arrow/.test(e.code))e.preventDefault()});
+addEventListener('keyup',function(e){keys[e.code]=0});
+function tb(){}
+function goStop(){var p=P[tour.i],q=W(p.a,p.s*8,p.zr);tour.ph='go';auto={q:route(q[0],q[1]),sp:8}}
+function startTour(){hide();tour={i:0,t:0};cap.style.display='none';goStop();tb()}
+function stopTour(){tour=null;auto=null;cap.style.display='none';tb()}
+
+$('bs').onclick=function(){snd=!snd;if(!snd){audioSala.pause();audioSala.volume=0;pistaActual=null;}if(ac){ac.resume();mg.gain.value=snd?1:0}$('bs').textContent='Sonido: '+(snd?'sí':'no')};
+// Melodía original de cumbia ambiental, NO es una grabación ni reproducción de «Colombia, tierra querida».
+var musicaBienvenidaProxima=0,musicaBienvenidaPaso=0;
+function musicaBienvenidaSuave(){
+ if(!ac||ac.state!=='running'||!snd||gaboMusic)return;
+ var now=ac.currentTime;
+ if(musicaBienvenidaProxima<now)musicaBienvenidaProxima=now+.035;
+ // Frase inédita en modo mayor, bajo y percusión ligera a volumen reducido.
+ var mel=[392,0,440,493.88,523.25,0,493.88,440,392,0,329.63,392,440,0,392,0,
+          349.23,0,392,440,493.88,0,440,392,349.23,0,329.63,349.23,392,0,329.63,0];
+ var bajo=[130.81,0,196,0,146.83,0,196,0,130.81,0,196,0,146.83,0,196,0];
+ while(musicaBienvenidaProxima<now+.23){
+  var b=musicaBienvenidaPaso++%32,k=b%16,t=musicaBienvenidaProxima;
+  if(mel[b])gaboTone(mel[b],t,.23,'sine',.12,.025);
+  if(k%2===0)gaboTone(bajo[k],t,.21,'triangle',.11);
+  if(k%4===2)gaboPerc(t,'drum',.022);
+  if(k%2===0)gaboPerc(t,'scrape',.013);
+  musicaBienvenidaProxima+=.32;
+ }
+}
+function activarMusica(){snd=true;if(!ac)initAudio();mg.gain.value=1;return ac.resume().then(function(){$('bs').textContent='Sonido: sí';}).catch(function(){console.warn('El navegador no permitió iniciar el audio automáticamente.');});}
+$('go').onclick=function(){
+ $('start').style.display='none';activarMusica();auto={q:[[0,16.3]],sp:5};
+};
+function step(dt){
+if(auto){var w=auto.q[0],dx=w[0]-cam.position.x,dz=w[1]-cam.position.z,d=Math.hypot(dx,dz);
+if(d<.2){auto.q.shift();if(!auto.q.length)auto=null}
+else{var k=Math.min(1,auto.sp*dt/d);cam.position.x+=dx*k;cam.position.z+=dz*k;yaw+=angd(Math.atan2(-dx,-dz)-yaw)*Math.min(1,4*dt);pit*=.95}}
+if(tour){var p=P[tour.i],ty=p.yaw;
+if(tour.ph==='go'&&!auto)tour.ph='turn';
+if(tour.ph==='turn'){yaw+=angd(ty-yaw)*Math.min(1,3*dt);pit*=.92;if(Math.abs(angd(ty-yaw))<.05){tour.ph='say';tour.t=0;cap.innerHTML='<button class="cerrarEmergente" type="button" aria-label="Cerrar aviso" onclick="this.parentElement.style.display=\'none\'">×</button><b>'+p.n+'</b> · '+AL[p.a][0]+'<br>Guion museográfico de ejemplo: aquí irá el texto narrado que explica el impacto de este personaje y despierta la curiosidad del visitante.';cap.style.display='block'}}
+else if(tour.ph==='say'){tour.t+=dt;if(tour.t>6){tour.i++;cap.style.display='none';
+if(tour.i>=P.length){tour=null;tb();cap.innerHTML='<button class="cerrarEmergente" type="button" aria-label="Cerrar aviso" onclick="this.parentElement.style.display=\'none\'">×</button>Fin del recorrido. Sigue explorando o abre una ficha.';cap.style.display='block';setTimeout(function(){if(!tour)cap.style.display='none'},4000)}else goStop()}}
+return}
+if(auto||open||bienvenidaAtrio.style.display==='flex')return;
+var f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y,rt=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x,l=Math.hypot(f,rt);
+if(l>1){f/=l;rt/=l}
+var x=cam.position.x,z=cam.position.z,nx=x+(-Math.sin(yaw)*f+Math.cos(yaw)*rt)*4*dt,nz=z+(-Math.cos(yaw)*f-Math.sin(yaw)*rt)*4*dt;
+// Recorrido continuo sin teletransporte.
+if(ok(nx,nz)){cam.position.x=nx;cam.position.z=nz}else if(ok(nx,z))cam.position.x=nx;else if(ok(x,nz))cam.position.z=nz}
+// Portal de acceso principal: al cruzar el umbral se llega directamente al atrio.
+
+var avisosAlas=[
+ {x:-13.95,z:0,n:'Letras',d:'Poetas, novelistas y pensadores: García Márquez, Álvaro Mutis, León de Greiff, Nicolás Gómez Dávila y la sala especial de Simón Bolívar.'},
+ {x:-6.5,z:-13.93,n:'Arte y arquitectura',d:'Pintura, escultura, arquitectura y memoria: Fernando Botero, Alejandro Obregón, Rogelio Salmona y Doris Salcedo.'},
+ {x:13.95,z:0,n:'Ciencia y medicina',d:'Descubrimientos colombianos: Julio Garavito, Rodolfo Llinás, Manuel Elkin Patarroyo, Ana María Rey y Salomón Hakim.'},
+ {x:6.5,z:-13.93,n:'Música y deporte',d:'Ritmos y grandes triunfos: Lucho Bermúdez, Totó la Momposina, Lucho Herrera, Egan Bernal y Pambelé.'}
+];
+var avisoAla=$('avisoAla'),alaCercana=-1,alaBloqueada=-1,prevAlaPos=null;
+function cerrarAvisoAla(){if(alaCercana>=0)alaBloqueada=alaCercana;avisoAla.style.display='none'}
+function actualizarAvisoAla(x,z,pc){
+ // Mostrar el aviso únicamente al aproximarse desde el atrio hacia una entrada.
+ // Nunca mostrarlo al salir desde el pasillo hacia el atrio.
+ var chosen=-1,dist=6.3; if(pc.t==='h'||pc.t==='r'){alaBloqueada=pc.t==='h'?pc.w:P[pc.i].a;alaCercana=-1;avisoAla.style.display='none';prevAlaPos={x:x,z:z};return;}
+ if(pc.t==='a')for(var i=0;i<avisosAlas.length;i++){
+  var a=avisosAlas[i],d=Math.hypot(x-a.x,z-a.z);
+  if(d<dist){chosen=i;dist=d}
+ }
+ if(chosen<0){alaCercana=-1;avisoAla.style.display='none';
+  if(alaBloqueada>=0&&Math.hypot(x-avisosAlas[alaBloqueada].x,z-avisosAlas[alaBloqueada].z)>9)alaBloqueada=-1;
+  prevAlaPos={x:x,z:z};return}
+ if(chosen!==alaCercana){
+  var a=avisosAlas[chosen],prev=prevAlaPos;
+  var approaching=!prev||Math.hypot(x-a.x,z-a.z)<Math.hypot(prev.x-a.x,prev.z-a.z)-.015;
+  alaCercana=chosen;
+  if(chosen!==alaBloqueada&&approaching){
+   avisoAla.innerHTML='<button class="closeAviso" aria-label="Cerrar aviso" title="Cerrar">×</button><small>En esta ala encontrarás</small><strong>'+a.n+'</strong><span>'+a.d+'</span>';
+   avisoAla.querySelector('button').onclick=cerrarAvisoAla;
+   avisoAla.style.display='block';
+  }
+ }
+ prevAlaPos={x:x,z:z};
+}
+function actualizarFichasProximidad(x,z,pc){
+ // Una sola ficha a la vez; la persona también puede abrirla haciendo clic.
+ if(open||$('start').style.display!=='none'||roomMenu.style.display!=='none'||tour)return;
+ var closest=null,dist=2.35;
+ if(pc.t==='r')for(var i=0;i<PL.length;i++){
+  var l=PL[i];if(l.userData.i!==pc.i)continue;var pos=l.getWorldPosition(new THREE.Vector3()),d=Math.hypot(x-pos.x,z-pos.z);
+  if(d<dist){dist=d;closest=l}
+ }
+ var key=closest?closest.userData.i+':'+closest.userData.k:'';
+ if(!key){autoFichaBloqueada='';return}
+ if(key===autoFichaBloqueada||open||key===autoFichaActual)return;
+ autoFichaActual=key;
+ show(closest.userData.i,closest.userData.k);
+}
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ if(fi.style.display==='block')hide();
+ if(avisoAla.style.display==='block')cerrarAvisoAla();
+ if(premioPanel.style.display==='block')cerrarPremio();
+ if(cap.style.display==='block')cap.style.display='none';
+ if(roomMenu.style.display!=='none')roomMenu.style.display='none';
+});
+// La presentación de las alas se muestra una sola vez al cruzar la puerta principal.
+var bienvenidaAtrio=$('bienvenidaAtrio'),bienvenidaAtrioMostrada=false,estabaFuera=true;
+function cerrarBienvenidaAtrio(){bienvenidaAtrio.style.display='none'}
+$('cerrarBienvenidaAtrio').onclick=cerrarBienvenidaAtrio;
+$('continuarDesdeAtrio').onclick=cerrarBienvenidaAtrio;
+bienvenidaAtrio.addEventListener('click',function(e){if(e.target===bienvenidaAtrio)cerrarBienvenidaAtrio()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bienvenidaAtrio.style.display==='flex')cerrarBienvenidaAtrio()});
+var last=0,zt=$('top');
+var pistasSala=['leon_de_greiff','alvaro_mutis','gabriel_garcia_marquez','alejandro_obregon','rogelio_salmona','fernando_botero','doris_salcedo','julio_garavito','rodolfo_llinas','manuel_elkin_patarroyo','ana_maria_rey','lucho_bermudez','toto_la_momposina','lucho_herrera','egan_bernal','nicolas_gomez_davila','salomon_hakim','pambele','simon_bolivar'];
+var archivosMusica={};var selectorMusica=document.createElement('input');selectorMusica.type='file';selectorMusica.multiple=true;selectorMusica.accept='.mp3,audio/*';selectorMusica.style.display='none';document.body.appendChild(selectorMusica);selectorMusica.onchange=function(){Array.from(selectorMusica.files).forEach(function(f){archivosMusica[f.name.toLowerCase()]=URL.createObjectURL(f)});if(pistaActual){audioSala.src=rutaPista(pistaActual);pendiente=false;intentarAudio()}};var pistasIntegradas={"fernando_botero": "musica/001.mp3", "julio_garavito": "musica/002.mp3", "salomon_hakim": "musica/003.mp3", "lucho_bermudez": "musica/004.mp3", "manuel_elkin_patarroyo": "musica/005.mp3", "egan_bernal": "musica/006.mp3", "nicolas_gomez_davila": "musica/007.mp3", "rogelio_salmona": "musica/008.mp3", "rodolfo_llinas": "musica/009.mp3", "toto_la_momposina": "musica/010.mp3", "lucho_herrera": "musica/011.mp3", "leon_de_greiff": "musica/012.mp3", "doris_salcedo": "musica/013.mp3", "pambele": "musica/014.mp3", "alvaro_mutis": "musica/015.mp3", "alejandro_obregon": "musica/016.mp3", "ana_maria_rey": "musica/017.mp3", "simon_bolivar": "musica/018.mp3", "ambiente": "musica/019.mp3", "gabriel_garcia_marquez": "musica/020.mp3"};function rutaPista(p){return archivosMusica[p+'.mp3']||pistasIntegradas[p]||new URL('musica/'+p+'.mp3',document.baseURI).href} var audioSala=new Audio(), pistaActual=null, audioSalaActivo=false, pendiente=false, reintento=0;
+audioSala.loop=true;audioSala.preload='auto';audioSala.volume=.85;
+var estadoAudio=document.createElement('button');estadoAudio.type='button';estadoAudio.style.cssText='position:fixed;bottom:65px;left:12px;z-index:900;background:#292019;color:#fff4db;border:1px solid #d4af37;border-radius:8px;padding:10px;max-width:85vw;display:none;cursor:pointer';document.body.appendChild(estadoAudio);
+function intentarAudio(){
+ if(!snd||!pistaActual||pendiente||!audioSala.paused)return;
+ pendiente=true;reintento=performance.now()+3000;var pista=pistaActual;
+ audioSala.play().then(function(){if(pista===pistaActual){pendiente=false;estadoAudio.textContent='♫ Reproduciendo: '+pista.replace(/_/g,' ');}}).catch(function(e){if(pista===pistaActual){pendiente=false;estadoAudio.textContent=e.name==='NotAllowedError'?'Pulsa aquí para reproducir la pista':'No se pudo abrir musica/'+pista+'.mp3 · pulsa para reintentar';}});
+}
+estadoAudio.onclick=function(){if(audioSala.error){audioSala.src=rutaPista(pistaActual);}pendiente=false;intentarAudio();};
+audioSala.addEventListener('error',function(){if(pistaActual)estadoAudio.textContent='Pulsa aquí para seleccionar los MP3: musica/'+pistaActual+'.mp3';});
+function desbloquearAudio(){if(snd){if(ac&&ac.state!=='running')ac.resume().catch(function(){});intentarAudio();}}
+document.addEventListener('click',desbloquearAudio);document.addEventListener('keydown',desbloquearAudio);
+function actualizarAudioSala(id,dt){
+ var destino=snd?(id<0?'ambiente':pistasSala[id]||null):null;
+ if(pistaActual!==destino){audioSala.pause();pistaActual=destino;pendiente=false;reintento=0;
+ if(destino){audioSala.src=rutaPista(destino);audioSala.volume=id<0?.28:.85;estadoAudio.textContent='Cargando pista de '+(id<0?'Colombia, tierra querida':P[id].n);intentarAudio();}}
+ estadoAudio.style.display=destino?'block':'none';
+ if(destino&&audioSala.paused&&performance.now()>reintento)intentarAudio();
+ audioSalaActivo=!!(destino&&!audioSala.paused&&audioSala.readyState>=2);
+}
+function loop(t){requestAnimationFrame(loop);var dt=Math.min(.05,(t-last)/1000||0);last=t;step(dt);cam.rotation.set(pit,yaw,0);r.render(sc,cam);
+var cx=cam.position.x,cz=cam.position.z,pc=place(cx,cz);
+if($('start').style.display==='none'&&!bienvenidaAtrioMostrada){
+ var yaDentro=(pc.t==='a'&&cz<=13.8&&Math.abs(cx)<4.5);
+ if(estabaFuera&&yaDentro){bienvenidaAtrioMostrada=true;bienvenidaAtrio.style.display='flex';}
+ if(cz>14.2)estabaFuera=true;
+}
+
+ if(bienvenidaAtrio.style.display!=='flex')actualizarPremioAtrio(cx,cz);
+ if(bienvenidaAtrio.style.display!=='flex')try{actualizarAvisoAla(cx,cz,pc)}catch(e){console.warn("Aviso de ala:",e)}
+if(bienvenidaAtrio.style.display!=='flex')try{actualizarFichasProximidad(cx,cz,pc)}catch(e){console.warn("Ficha cercana:",e)}
+zt.textContent=pc.t==='r'?'Sala '+(pc.i+1)+' de 19 · '+P[pc.i].n+' · '+AL[P[pc.i].a][0]:pc.t==='h'?'Ala '+(pc.w+1)+' · '+AL[pc.w][0]:pc.t==='a'?'Atrio central · elige un ala':'Entrada del museo · avanza hacia la puerta';
+// Audio exclusivo por sala; transición sin superposición.
+ var id=pc.t==='r'?pc.i:-1;
+ actualizarAudioSala(id,dt);
+ if(ac){mg.gain.value=snd&&id===2?1:0;setGaboMusic(snd&&id===2);if(id===2)gaboRhythm();}
+
+}
+requestAnimationFrame(loop);
+}
+var bd0=0;function go0(){if(bd0++)return;try{boot()}catch(e){console.error("Error al iniciar museo",e);var el=document.createElement("div");el.style.cssText="position:fixed;z-index:99999;left:12px;right:12px;bottom:12px;padding:15px;background:#fff;color:#6b201d;font:14px Arial;border:2px solid #c44";el.textContent="No se pudo iniciar el museo: "+e.message;document.body.appendChild(el)}}
+if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('700 40px "Cormorant Garamond"'),document.fonts.load('italic 500 26px "Cormorant Garamond"'),document.fonts.load('500 14px Jost')]).then(go0,go0);setTimeout(go0,2500)}else go0();
+</script></body></html>
