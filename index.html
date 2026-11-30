@@ -1053,7 +1053,7 @@ zt.textContent=pc.t==='r'?'Sala '+(pc.i+1)+' de 19 · '+P[pc.i].n+' · '+AL[P[pc
 // Audio exclusivo por sala; transición sin superposición.
  var id=pc.t==='r'?pc.i:-1;
  actualizarAudioSala(id,dt);
- if(ac){mg.gain.value=snd&&id===2?1:0;setGaboMusic(snd&&id===2);if(id===2)gaboRhythm();}
+ if(ac){mg.gain.value=0;setGaboMusic(false);}
 
 }
 requestAnimationFrame(loop);
